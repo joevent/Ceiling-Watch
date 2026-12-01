@@ -72,6 +72,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
   <div id="map"></div>
   <div class="slider"><span>Modellstunde</span><input type="range" id="hr" min="0" max="12" value="0" aria-label="Modellstunde"><b id="hrl">–</b></div>
   <div class="legend"><span class="tag r">&lt; 500 ft / in Wolke</span><span class="tag a">500–1000 ft</span><span class="tag g">&gt; 1000 ft</span><span class="tag x">keine Daten</span></div>
+  <p class="note"><b>Flächen:</b> rot = Gelände steckt in der Wolkenschicht, orange = weniger als 500 ft unter der Basis, blassblau = Gelände ragt über die Schicht hinaus. Die Schicht ist aus dem ICON-D2-Raster gerechnet und im Umkreis von ca. 25–30 km um jede Station und jeden Flugplatz auf die Messung gezogen; ab +4 h zählt nur noch das Modell. Karte antippen zeigt Basis und Obergrenze an dieser Stelle. Grobe Interpolation, keine Messung. <span class="err" id="demerr"></span></p>
 </section>
 
 <section>
@@ -149,7 +150,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f0=v=>v==null||isNaN(v)?'–':Math.round(v).toLocaleString('de-DE');
 const hhmm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
-const ST={model:null,times:[],obs:[],met:[]};
+const ST={model:null,times:[],obs:[],met:[],grid:null,fields:{}};
 const cls=m=>m==null?'x':m<RED?'r':m<AMB?'a':'g';
 
 async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
@@ -227,7 +228,7 @@ async function loadObs(){
     else if((vis!=null&&vis<5000)||(spr!=null&&spr<1)){st='knapp';c='a'}
     else if(vis==null&&spr==null){st='keine Daten';c='x'}
     else{st='frei';c='g'}
-    ST.obs.push({lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:'Höhe '+f0(h*FT)+' ft, Sicht '+(vis==null?'–':f0(vis)+' m')+', Spread '+(spr==null?'–':spr.toFixed(1)+' K')+', Basis ca. '+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft MSL'});
+    ST.obs.push({k:c==='r'?'in':'clear',h,mar:c==='g'?100:30,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:'Höhe '+f0(h*FT)+' ft, Sicht '+(vis==null?'–':f0(vis)+' m')+', Spread '+(spr==null?'–':spr.toFixed(1)+' K')+', Basis ca. '+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft MSL'});
     rows.push({h,html:'<tr><td data-l="Station"><b>'+esc(src.station_name)+'</b></td><td class="n" data-l="Höhe">'+f0(h*FT)+' ft</td><td class="n" data-l="Sicht">'+(vis==null?'–':vis>=10000?'≥10 km':f0(vis)+' m')+(fb.visibility?' *':'')+'</td><td class="n" data-l="T / Td">'+(T??'–')+' / '+(Td??'–')+' °C</td><td class="n" data-l="Spread">'+(spr==null?'–':spr.toFixed(1)+' K')+'</td><td class="n" data-l="Basis ca.">'+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft</td><td data-l="Lage"><span class="tag '+c+'">'+st+'</span></td><td class="n" data-l="Zeit">'+esc(hhmm(new Date(w.timestamp)))+'</td></tr>'});
   }
   rows.sort((a,b)=>(b.h||0)-(a.h||0));
@@ -254,22 +255,130 @@ async function loadMetar(){
     const msl=agl!=null&&elevFt!=null?agl+elevFt:null;
     const c=(agl!=null&&agl<800)||lowVis?'r':agl!=null&&agl<1500?'a':'g';
     const lbl=agl==null?(lowVis?visKm(m.visib):'frei'):agl===0?'VV':f0(agl);
-    ST.met.push({lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,d:esc(m.name||'')+'<br><span class="raw">'+esc(m.rawOb)+'</span>'});
+    const cav=/CAVOK|NSC|SKC|CLR/.test(m.rawOb||'');
+    ST.met.push({k:(agl===0||(agl==null&&lowVis))?'in':agl!=null?'ceil':'clear',h:m.elev,B:agl!=null?m.elev+agl/FT:null,mar:cav?1500:300,lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,d:esc(m.name||'')+'<br><span class="raw">'+esc(m.rawOb)+'</span>'});
     const age=m.obsTime?Math.round((now-m.obsTime)/60):null;
     const taf=tafs[m.icaoId];
     return '<tr><td data-l="Platz"><b>'+esc(m.icaoId)+'</b><br><small>'+esc(m.name||'')+'</small></td><td data-l="Ceiling AGL"><span class="tag '+c+'">'+(agl==null?(lowVis?'Sicht '+visKm(m.visib):'kein BKN/OVC'):agl===0?'VV (Boden in Wolke)':f0(agl)+' ft')+'</span></td><td class="n" data-l="Ceiling MSL">'+f0(msl)+' ft</td><td class="n" data-l="Sicht">'+esc(visKm(m.visib))+'</td><td class="n" data-l="Alter">'+(age==null?'–':age+' min')+'</td><td data-l="METAR"><div class="raw">'+esc(m.rawOb)+'</div>'+(taf?'<details><summary>TAF</summary><div class="raw">'+esc(taf)+'</div></details>':'')+'</td></tr>';
   }).join('')||'<tr><td>Keine METAR in der Datei.</td></tr>';
 }
 
+/* ---------- Wolkenschicht-Feld: Modellraster + Beobachtungen ---------- */
+const GB={la0:50.25,la1:51.65,lo0:7.25,lo1:8.95}; // Rasterbereich
+function layerFromProfile(prof,ground){
+  // liefert {b,t} in m MSL (Basis, Obergrenze der untersten gesättigten Schicht) oder null
+  let prev=null,b=null,bp=null;
+  for(const p of prof){
+    if(p.z==null||p.rh==null||p.z<ground-20)continue;
+    if(b==null){
+      if(p.rh>=95){b=prev?prev.z+(95-prev.rh)/((p.rh-prev.rh)||1)*(p.z-prev.z):p.z;b=Math.max(b,ground);}
+    }else if(p.rh<90){return {b,t:bp.z+(bp.rh-90)/((bp.rh-p.rh)||1)*(p.z-bp.z)}}
+    prev=p;if(b!=null)bp=p;
+  }
+  return b==null?null:{b,t:4000};
+}
+async function loadGrid(){
+  try{const c=JSON.parse(localStorage.getItem('cw_grid')||'null');if(c&&Date.now()-c.ts<45*60e3){ST.grid=c.g;return}}catch(e){}
+  const pts=[];for(let la=GB.la0;la<=GB.la1+1e-6;la+=0.15)for(let lo=GB.lo0;lo<=GB.lo1+1e-6;lo+=0.2)pts.push([+la.toFixed(3),+lo.toFixed(3)]);
+  const base='https://api.open-meteo.com/v1/dwd-icon?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&forecast_hours=13&timezone=Europe%2FBerlin&hourly=';
+  const [S,P]=await Promise.all([getJSON(base+'relative_humidity_2m,cloud_cover_low'),getJSON(base+LEV.map(l=>'relative_humidity_'+l+'hPa,geopotential_height_'+l+'hPa').join(','))]);
+  const g=pts.map((p,i)=>{const s=S[i].hourly,q=P[i].hourly,el=S[i].elevation;
+    return {la:p[0],lo:p[1],L:s.time.map((_,k)=>{
+      if(s.relative_humidity_2m[k]>=97){const prof=LEV.map(l=>({z:q['geopotential_height_'+l+'hPa'][k],rh:q['relative_humidity_'+l+'hPa'][k]})).sort((a,b)=>(a.z??1e9)-(b.z??1e9));const r=layerFromProfile([{z:el,rh:100},...prof],el);return [-500,r?Math.round(r.t):el+300]}
+      if(s.cloud_cover_low[k]!=null&&s.cloud_cover_low[k]<30)return null;
+      const prof=[{z:el,rh:s.relative_humidity_2m[k]}];for(const l of LEV)prof.push({z:q['geopotential_height_'+l+'hPa'][k],rh:q['relative_humidity_'+l+'hPa'][k]});
+      prof.sort((a,b)=>(a.z??1e9)-(b.z??1e9));const r=layerFromProfile(prof,el);return r?[r.b-el<30?-500:Math.round(r.b),Math.round(r.t)]:null;})};});
+  ST.grid=g;try{localStorage.setItem('cw_grid',JSON.stringify({ts:Date.now(),g}))}catch(e){}
+}
+const km=(a,b,c,d)=>Math.hypot((a-c)*111.2,(b-d)*111.2*Math.cos(a*Math.PI/180));
+function modelAt(k,la,lo){
+  // inverse Distanzgewichtung der Rasterpunkte; "keine Schicht" = 4000/4000 m
+  let sb=0,st=0,sw=0;
+  for(const p of ST.grid){const d=km(la,lo,p.la,p.lo);if(d>30)continue;const w=1/(d*d+4),v=p.L[k]||[4000,4000];sb+=w*v[0];st+=w*v[1];sw+=w}
+  return sw?{b:sb/sw,t:st/sw}:null;
+}
+function buildField(k){
+  if(ST.fields[k])return ST.fields[k];
+  if(!ST.grid)return null;
+  const fade=Math.max(0,1-k/4); // Einfluss der Beobachtungen klingt über 4 h ab
+  const obs=[];
+  for(const o of [...ST.obs,...ST.met]){
+    if(o.h==null||o.lat==null)continue;const m=modelAt(k,o.lat,o.lon);if(!m)continue;
+    let rb=0,rt=0;const noL=m.b>=3990;
+    if(o.k==='in'){rb=Math.min(0,o.h-30-m.b);rt=noL?o.h+300-m.t:Math.max(0,o.h+30-m.t)}
+    else if(o.k==='ceil'){rb=o.B-m.b;rt=noL?o.B+300-m.t:Math.max(0,o.B+150-m.t)}
+    else if(!noL&&m.b<o.h+o.mar&&m.t>o.h-100){const up=o.h+o.mar-m.b,down=m.t-(o.h-100);if(up<=down)rb=up;else rt=-down}
+    obs.push({la:o.lat,lo:o.lon,rb:rb*fade,rt:rt*fade});
+  }
+  const ny=71,nx=69,F=new Float32Array(ny*nx*2);
+  for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){
+    const la=GB.la0+i*(GB.la1-GB.la0)/(ny-1),lo=GB.lo0+j*(GB.lo1-GB.lo0)/(nx-1);
+    const m=modelAt(k,la,lo)||{b:4000,t:4000};let wb=0,wt=0,sw=.05;
+    for(const o of obs){const d=km(la,lo,o.la,o.lo);const w=Math.exp(-((d/25)**2));wb+=w*o.rb;wt+=w*o.rt;sw+=w}
+    const n=sw>1?sw:1; // nahe an Messung: Messung gewinnt, weit weg: Modell
+    F[(i*nx+j)*2]=m.b+wb/n;F[(i*nx+j)*2+1]=m.t+wt/n;
+  }
+  return ST.fields[k]={F,ny,nx};
+}
+function fieldAt(k,la,lo){
+  const f=buildField(k);if(!f||la<GB.la0||la>GB.la1||lo<GB.lo0||lo>GB.lo1)return null;
+  const y=(la-GB.la0)/(GB.la1-GB.la0)*(f.ny-1),x=(lo-GB.lo0)/(GB.lo1-GB.lo0)*(f.nx-1);
+  const i=Math.min(f.ny-2,Math.floor(y)),j=Math.min(f.nx-2,Math.floor(x)),u=y-i,v=x-j;
+  const g=(ii,jj,c)=>f.F[(ii*f.nx+jj)*2+c];
+  const bl=c=>g(i,j,c)*(1-u)*(1-v)+g(i+1,j,c)*u*(1-v)+g(i,j+1,c)*(1-u)*v+g(i+1,j+1,c)*u*v;
+  return {b:bl(0),t:bl(1)};
+}
+/* Gelände-Kacheln (Terrarium, AWS Open Data) einfärben */
+const DEM=new Map();
+function demTile(z,x,y){
+  const key=z+'/'+x+'/'+y;if(DEM.has(key))return DEM.get(key);
+  const p=new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const cx=c.getContext('2d');cx.drawImage(im,0,0);
+      const d=cx.getImageData(0,0,256,256).data,e=new Float32Array(65536);for(let i=0;i<65536;i++)e[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;res(e)};
+    im.onerror=rej;im.src='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+key+'.png'});
+  p.catch(()=>DEM.delete(key));DEM.set(key,p);if(DEM.size>300)DEM.delete(DEM.keys().next().value);return p;
+}
+let DEMDONE={};
+function elevAt(ll){const z=Math.min(15,Math.round(MAP.getZoom())),pt=MAP.project(ll,z),x=Math.floor(pt.x/256),y=Math.floor(pt.y/256),e=DEMDONE[z+'/'+x+'/'+y];
+  return e?e[Math.floor(pt.y-y*256)*256+Math.floor(pt.x-x*256)]:null}
+function makeCloudLayer(){
+  const Lyr=L.GridLayer.extend({createTile(co,done){
+    const c=document.createElement('canvas');c.width=c.height=256;
+    const k=+$('hr').value,z=Math.min(15,co.z);
+    if(co.z>15||!ST.grid){setTimeout(()=>done(null,c));return c}
+    demTile(z,co.x,co.y).then(E=>{
+      DEMDONE[z+'/'+co.x+'/'+co.y]=E;
+      const cx=c.getContext('2d'),img=cx.createImageData(256,256),D=img.data;
+      const nw=MAP.unproject([co.x*256,co.y*256],co.z),se=MAP.unproject([co.x*256+256,co.y*256+256],co.z);
+      for(let py=0;py<256;py+=2){
+        const la=MAP.unproject([co.x*256,co.y*256+py+1],co.z).lat;
+        for(let px=0;px<256;px+=2){
+          const lo=nw.lng+(se.lng-nw.lng)*(px+1)/256,f=fieldAt(k,la,lo);if(!f||f.t-f.b<30)continue;
+          for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){
+            const q=(py+dy)*256+px+dx,el=E[q];let r=0,g=0,b=0,a=0;
+            if(el>=f.b&&el<=f.t){r=214;g=40;b=40;a=150}
+            else if(el<f.b&&f.b-el<152){r=235;g=150;b=0;a=120}
+            else if(el>f.t&&el-f.t<400){r=70;g=130;b=255;a=60}
+            const o=q*4;D[o]=r;D[o+1]=g;D[o+2]=b;D[o+3]=a;}
+        }}
+      cx.putImageData(img,0,0);done(null,c);
+    }).catch(()=>{$('demerr').textContent='Geländedaten konnten nicht geladen werden, Flächen fehlen.';done(null,c)});
+    return c;}});
+  return new Lyr({opacity:.9,maxNativeZoom:15,zIndex:5,attribution:'Gelände: Terrarium/AWS Open Data (SRTM u. a.)'});
+}
+
 /* ---------- Karte ---------- */
-let MAP=null,LAY=null;
+let MAP=null,LAY=null,CLOUD=null,LASTK=-1;
 function initMap(){
   if(MAP||!window.L)return;
   MAP=L.map('map',{zoomSnap:.5}).setView([50.95,8.1],8.5);
   const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:15,attribution:'Karte: © OpenStreetMap-Mitwirkende, SRTM | Stil: © OpenTopoMap (CC-BY-SA)'});
   const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'});
-  topo.addTo(MAP);L.control.layers({'Topo':topo,'Straßenkarte':osm}).addTo(MAP);
+  topo.addTo(MAP);
   LAY=L.layerGroup().addTo(MAP);
+  CLOUD=makeCloudLayer().addTo(MAP);
+  L.control.layers({'Topo':topo,'Straßenkarte':osm},{'Wolkenschicht über Gelände':CLOUD,'Marker':LAY},{collapsed:true}).addTo(MAP);
+  MAP.on('click',e=>{const f=fieldAt(+$('hr').value,e.latlng.lat,e.latlng.lng),el=elevAt(e.latlng);L.popup().setLatLng(e.latlng).setContent((el!=null?'Gelände ca. '+f0(el*FT)+' ft<br>':'')+(!f?'Außerhalb des Rasters':f.t-f.b<30?'Keine tiefe Wolkenschicht':'Schicht ca. '+(f.b<0?'Boden':f0(f.b*FT))+' bis '+f0(f.t*FT)+' ft MSL')+'<br><small>Modell + Beobachtungen interpoliert</small>').openOn(MAP)});
 }
 function pin(lat,lon,kind,c,t,title,d){
   if(lat==null||lon==null)return;
@@ -281,6 +390,7 @@ function drawMap(){
   initMap();if(!MAP)return;
   LAY.clearLayers();
   const k=+$('hr').value;
+  if(CLOUD&&k!==LASTK){LASTK=k;CLOUD.redraw();}
   $('hrl').textContent=ST.times[k]?ST.times[k].slice(11,16)+' LT':'–';
   for(const o of ST.met)pin(o.lat,o.lon,'f',o.c,o.t,o.n,o.d);
   for(const o of ST.obs)pin(o.lat,o.lon,'s',o.c,o.t,o.n,esc(o.d));
@@ -292,7 +402,8 @@ $('hr').addEventListener('input',drawMap);
 async function loadAll(){
   $('stand').textContent='Lade Daten …';
   document.querySelectorAll('#obs+.note').forEach(n=>n.remove());
-  await Promise.allSettled([loadModel(),loadObs(),loadMetar()]);
+  await Promise.allSettled([loadModel(),loadObs(),loadMetar(),loadGrid()]);
+  ST.fields={};LASTK=-1;
   try{drawMap()}catch(e){$('map').textContent='Karte konnte nicht geladen werden.'}
   const d=new Date();
   $('stand').textContent='Stand '+hhmm(d)+' LT · '+d.toISOString().slice(11,16)+' UTC';
