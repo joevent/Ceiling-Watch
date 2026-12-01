@@ -229,7 +229,7 @@ async function loadObs(){
     else if((vis!=null&&vis<5000)||(spr!=null&&spr<1)){st='knapp';c='a'}
     else if(vis==null&&spr==null){st='keine Daten';c='x'}
     else{st='frei';c='g'}
-    ST.obs.push({k:c==='r'?'in':'clear',h,mar:c==='g'?100:30,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:'Höhe '+f0(h*FT)+' ft, Sicht '+(vis==null?'–':f0(vis)+' m')+', Spread '+(spr==null?'–':spr.toFixed(1)+' K')+', Basis ca. '+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft MSL'});
+    ST.obs.push({k:fb.visibility?'none':c==='r'?'in':c==='g'?'clear':'none',h,mar:100,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:'Höhe '+f0(h*FT)+' ft, Sicht '+(vis==null?'–':f0(vis)+' m')+', Spread '+(spr==null?'–':spr.toFixed(1)+' K')+', Basis ca. '+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft MSL'});
     rows.push({h,html:'<tr><td data-l="Station"><b>'+esc(src.station_name)+'</b></td><td class="n" data-l="Höhe">'+f0(h*FT)+' ft</td><td class="n" data-l="Sicht">'+(vis==null?'–':vis>=10000?'≥10 km':f0(vis)+' m')+(fb.visibility?' *':'')+'</td><td class="n" data-l="T / Td">'+(T??'–')+' / '+(Td??'–')+' °C</td><td class="n" data-l="Spread">'+(spr==null?'–':spr.toFixed(1)+' K')+'</td><td class="n" data-l="Basis ca.">'+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft</td><td data-l="Lage"><span class="tag '+c+'">'+st+'</span></td><td class="n" data-l="Zeit">'+esc(hhmm(new Date(w.timestamp)))+'</td></tr>'});
   }
   rows.sort((a,b)=>(b.h||0)-(a.h||0));
@@ -302,22 +302,30 @@ function buildField(k){
   if(ST.fields[k])return ST.fields[k];
   if(!ST.grid)return null;
   const fade=Math.max(0,1-k/4); // Einfluss der Beobachtungen klingt über 4 h ab
-  const obs=[];
-  for(const o of [...ST.obs,...ST.met]){
-    if(o.h==null||o.lat==null)continue;const m=modelAt(k,o.lat,o.lon);if(!m)continue;
+  const all=[...ST.obs,...ST.met].filter(o=>o.h!=null&&o.lat!=null&&o.k!=='none');
+  const corr=(L,la,lo)=>{let wb=0,wt=0,sw=.05;for(const o of L){const w=Math.exp(-((km(la,lo,o.la,o.lo)/25)**2));wb+=w*o.rb;wt+=w*o.rt;sw+=w}const n=sw>1?sw:1;return {b:wb/n,t:wt/n}};
+  // Stufe 1: harte Messungen (in der Wolke, gemessenes Ceiling)
+  const hard=[],H1=[];
+  for(const o of all){if(o.k==='clear')continue;const m=modelAt(k,o.lat,o.lon);if(!m)continue;
     let rb=0,rt=0;const noL=m.b>=3990;
     if(o.k==='in'){rb=Math.min(0,o.h-30-m.b);rt=noL?o.h+300-m.t:Math.max(0,o.h+150-m.t)}
-    else if(o.k==='ceil'){rb=o.B-m.b;rt=noL?o.B+300-m.t:Math.max(0,o.B+150-m.t)}
-    else if(!noL&&m.b<o.h+o.mar&&m.t>o.h-100){const up=o.h+o.mar-m.b,down=m.t-(o.h-100);if(up<=down)rb=up;else rt=-down}
-    obs.push({la:o.lat,lo:o.lon,rb:rb*fade,rt:rt*fade});
-  }
+    else{rb=o.B-m.b;rt=noL?o.B+300-m.t:Math.max(0,o.B+150-m.t)}
+    hard.push(o);H1.push({la:o.lat,lo:o.lon,rb:rb*fade,rt:rt*fade});}
+  // Stufe 2: freie Stationen gegen das schon korrigierte Feld. Liegt eine Station tiefer als eine
+  // benachbarte Station in der Wolke, muss sie unter der Schicht liegen (Basis anheben), sonst darüber (Obergrenze absenken).
+  const H2=[];
+  for(const o of all){if(o.k!=='clear')continue;const m0=modelAt(k,o.lat,o.lon);if(!m0)continue;
+    const c1=corr(H1,o.lat,o.lon),m={b:m0.b+c1.b,t:m0.t+c1.t};if(m0.b>=3990||!(m.b<o.h+o.mar&&m.t>o.h-100))continue;
+    let near=null,dn=40;for(const q of hard){const d=km(o.lat,o.lon,q.lat,q.lon);if(d<dn){dn=d;near=q}}
+    const up=o.h+o.mar-m.b,down=m.t-(o.h-100);let rb=0,rt=0;
+    if(near)(o.h<near.h?rb=Math.max(0,Math.min(up,near.h-30-m.b)):rt=-down);
+    else(up<=down?rb=up:rt=-down);
+    H2.push({la:o.lat,lo:o.lon,rb:rb*fade,rt:rt*fade});}
   const ny=79,nx=73,F=new Float32Array(ny*nx*2);
   for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){
     const la=GB.la0+i*(GB.la1-GB.la0)/(ny-1),lo=GB.lo0+j*(GB.lo1-GB.lo0)/(nx-1);
-    const m=modelAt(k,la,lo)||{b:4000,t:4000};let wb=0,wt=0,sw=.05;
-    for(const o of obs){const d=km(la,lo,o.la,o.lo);const w=Math.exp(-((d/25)**2));wb+=w*o.rb;wt+=w*o.rt;sw+=w}
-    const n=sw>1?sw:1; // nahe an Messung: Messung gewinnt, weit weg: Modell
-    F[(i*nx+j)*2]=m.b+wb/n;F[(i*nx+j)*2+1]=m.t+wt/n;
+    const m=modelAt(k,la,lo)||{b:4000,t:4000},c1=corr(H1,la,lo),c2=corr(H2,la,lo); // nahe an Messung: Messung gewinnt, weit weg: Modell
+    F[(i*nx+j)*2]=m.b+c1.b+c2.b;F[(i*nx+j)*2+1]=m.t+c1.t+c2.t;
   }
   return ST.fields[k]={F,ny,nx};
 }
