@@ -7,7 +7,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 # zivile Plätze plus Bundeswehr-Plätze an den Rändern (Mendig, Fritzlar, Nörvenich, Büchel)
-STATIONS = ["EDLW", "EDLP", "EDGS", "EDDK", "EDDL", "EDDG", "EDFH", "EDDF",
+STATIONS = ["EDLW", "EDLP", "EDGS", "EDDK", "EDDL", "EDDG", "EDFH", "EDDF", "EDLE",
             "ETHM", "ETHF", "ETNN", "ETSB"]
 BASE = "https://aviationweather.gov/api/data"
 

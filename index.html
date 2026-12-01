@@ -62,7 +62,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
   <h1>Ceiling Watch</h1>
   <div class="sub">Wolkenbasis Sauerland, Siegerland &amp; Westerwald</div>
   <div class="sub" id="stand">Lade Daten …</div>
-  <div class="bar"><button id="reload" type="button">Aktualisieren</button><span class="sub">Alle Höhen in ft MSL, Reserve = Basis minus Gelände</span></div>
+  <div class="bar"><button id="reload" type="button">Aktualisieren</button><span class="sub">Alle Höhen in ft MSL, Reserve = Basis minus Gelände · gestrichelter Rahmen = Rechenraster</span></div>
 </header>
 <main>
 
@@ -141,7 +141,8 @@ const PTS=[
 // DWD-Stationen (Bright Sky sucht die nächste Station im Umkreis)
 const OBS=[
  {lat:51.180,lon:8.489},{lat:51.030,lon:8.380},{lat:51.250,lon:8.160},{lat:51.440,lon:8.650},
- {lat:51.250,lon:7.640},{lat:50.660,lon:7.960},{lat:50.710,lon:8.080}
+ {lat:51.250,lon:7.640},{lat:50.660,lon:7.960},{lat:50.710,lon:8.080},
+ {lat:51.100,lon:7.650},{lat:51.230,lon:7.100},{lat:50.990,lon:6.980},{lat:50.400,lon:8.150},{lat:50.780,lon:8.770},{lat:51.400,lon:9.000},{lat:51.140,lon:8.900},{lat:50.500,lon:7.600}
 ];
 const LEV=[1000,975,950,925,900,850,800,700];
 const RED=500,AMB=1000; // Reserve-Schwellen in ft, hier anpassen
@@ -213,7 +214,7 @@ async function loadModel(){
 /* ---------- Bergstationen ---------- */
 async function loadObs(){
   ST.obs=[];
-  const res=await Promise.allSettled(OBS.map(o=>getJSON('https://api.brightsky.dev/current_weather?lat='+o.lat+'&lon='+o.lon+'&max_dist=15000')));
+  const res=await Promise.allSettled(OBS.map(o=>getJSON('https://api.brightsky.dev/current_weather?lat='+o.lat+'&lon='+o.lon+'&max_dist=20000')));
   const seen=new Set(),rows=[];
   for(const r of res){
     if(r.status!=='fulfilled')continue;
@@ -264,7 +265,7 @@ async function loadMetar(){
 }
 
 /* ---------- Wolkenschicht-Feld: Modellraster + Beobachtungen ---------- */
-const GB={la0:50.25,la1:51.65,lo0:7.25,lo1:8.95}; // Rasterbereich
+const GB={la0:50.20,la1:51.75,lo0:6.80,lo1:9.30}; // Köln bis Kellerwald, Limburg bis nördlich Dortmund // Rasterbereich
 function layerFromProfile(prof,ground){
   // liefert {b,t} in m MSL (Basis, Obergrenze der untersten gesättigten Schicht) oder null
   let prev=null,b=null,bp=null;
@@ -278,7 +279,7 @@ function layerFromProfile(prof,ground){
   return b==null?null:{b,t:4000};
 }
 async function loadGrid(){
-  try{const c=JSON.parse(localStorage.getItem('cw_grid')||'null');if(c&&Date.now()-c.ts<45*60e3){ST.grid=c.g;return}}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('cw_grid2')||'null');if(c&&Date.now()-c.ts<45*60e3){ST.grid=c.g;return}}catch(e){}
   const pts=[];for(let la=GB.la0;la<=GB.la1+1e-6;la+=0.15)for(let lo=GB.lo0;lo<=GB.lo1+1e-6;lo+=0.2)pts.push([+la.toFixed(3),+lo.toFixed(3)]);
   const base='https://api.open-meteo.com/v1/dwd-icon?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&forecast_hours=13&timezone=Europe%2FBerlin&hourly=';
   const [S,P]=await Promise.all([getJSON(base+'relative_humidity_2m,cloud_cover_low'),getJSON(base+LEV.map(l=>'relative_humidity_'+l+'hPa,geopotential_height_'+l+'hPa').join(','))]);
@@ -288,7 +289,7 @@ async function loadGrid(){
       if(s.cloud_cover_low[k]!=null&&s.cloud_cover_low[k]<30)return null;
       const prof=[{z:el,rh:s.relative_humidity_2m[k]}];for(const l of LEV)prof.push({z:q['geopotential_height_'+l+'hPa'][k],rh:q['relative_humidity_'+l+'hPa'][k]});
       prof.sort((a,b)=>(a.z??1e9)-(b.z??1e9));const r=layerFromProfile(prof,el);return r?[r.b-el<30?-500:Math.round(r.b),Math.round(r.t)]:null;})};});
-  ST.grid=g;try{localStorage.setItem('cw_grid',JSON.stringify({ts:Date.now(),g}))}catch(e){}
+  ST.grid=g;try{localStorage.setItem('cw_grid2',JSON.stringify({ts:Date.now(),g}))}catch(e){}
 }
 const km=(a,b,c,d)=>Math.hypot((a-c)*111.2,(b-d)*111.2*Math.cos(a*Math.PI/180));
 function modelAt(k,la,lo){
@@ -305,12 +306,12 @@ function buildField(k){
   for(const o of [...ST.obs,...ST.met]){
     if(o.h==null||o.lat==null)continue;const m=modelAt(k,o.lat,o.lon);if(!m)continue;
     let rb=0,rt=0;const noL=m.b>=3990;
-    if(o.k==='in'){rb=Math.min(0,o.h-30-m.b);rt=noL?o.h+300-m.t:Math.max(0,o.h+30-m.t)}
+    if(o.k==='in'){rb=Math.min(0,o.h-30-m.b);rt=noL?o.h+300-m.t:Math.max(0,o.h+150-m.t)}
     else if(o.k==='ceil'){rb=o.B-m.b;rt=noL?o.B+300-m.t:Math.max(0,o.B+150-m.t)}
     else if(!noL&&m.b<o.h+o.mar&&m.t>o.h-100){const up=o.h+o.mar-m.b,down=m.t-(o.h-100);if(up<=down)rb=up;else rt=-down}
     obs.push({la:o.lat,lo:o.lon,rb:rb*fade,rt:rt*fade});
   }
-  const ny=71,nx=69,F=new Float32Array(ny*nx*2);
+  const ny=79,nx=73,F=new Float32Array(ny*nx*2);
   for(let i=0;i<ny;i++)for(let j=0;j<nx;j++){
     const la=GB.la0+i*(GB.la1-GB.la0)/(ny-1),lo=GB.lo0+j*(GB.lo1-GB.lo0)/(nx-1);
     const m=modelAt(k,la,lo)||{b:4000,t:4000};let wb=0,wt=0,sw=.05;
@@ -371,7 +372,8 @@ function makeCloudLayer(){
 let MAP=null,LAY=null,CLOUD=null,LASTK=-1;
 function initMap(){
   if(MAP||!window.L)return;
-  MAP=L.map('map',{zoomSnap:.5}).setView([50.95,8.1],8.5);
+  MAP=L.map('map',{zoomSnap:.5}).fitBounds([[GB.la0,GB.lo0],[GB.la1,GB.lo1]]);
+  L.rectangle([[GB.la0,GB.lo0],[GB.la1,GB.lo1]],{color:'#0d1a4a',weight:2,dashArray:'6 6',fill:false,interactive:false}).addTo(MAP);
   const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:15,attribution:'Karte: © OpenStreetMap-Mitwirkende, SRTM | Stil: © OpenTopoMap (CC-BY-SA)'});
   const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'});
   topo.addTo(MAP);
