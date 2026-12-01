@@ -6,6 +6,7 @@
 <title>Ceiling Watch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* VOICE: nüchternes Briefing-Werkzeug, schnell lesbar auf dem Diensthandy
    IDEA: Instrumententafel / Wetterbriefing-Mappe
@@ -43,6 +44,15 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
 .windy{position:relative;height:420px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .windy iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .err{color:var(--red);font-size:13px}
+#map{height:min(68vh,560px);border-radius:8px;border:1px solid var(--line);z-index:0}
+.pin{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 "Space Grotesk",sans-serif;padding:4px 7px;border:2px solid #fff;box-shadow:0 1px 4px #0006;color:#fff}
+.pin.k{border-radius:99px}.pin.s{border-radius:3px}.pin.f{border-radius:3px 3px 3px 0;border-style:dashed}
+.pin.r{background:var(--red)}.pin.a{background:#c98500}.pin.g{background:var(--grn)}.pin.x{background:#6b7489}
+.pin small{font-weight:400;opacity:.9;margin-left:3px}
+.slider{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.slider input{flex:1;min-width:200px;height:44px;accent-color:var(--acc)}
+.slider b{font-family:"Space Grotesk",sans-serif;min-width:9ch}
+.leaflet-popup-content{font:13px/1.45 Inter,sans-serif}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.windy{height:340px}}
 </style>
@@ -55,6 +65,14 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
   <div class="bar"><button id="reload" type="button">Aktualisieren</button><span class="sub">Alle Höhen in ft MSL, Reserve = Basis minus Gelände</span></div>
 </header>
 <main>
+
+<section>
+  <h2>Lagekarte</h2>
+  <p class="note">Runde Marker: Kammpunkte aus dem Modell, Zahl = Reserve über Gelände in ft zur gewählten Stunde. Eckige Marker: DWD-Stationen jetzt. Gestrichelt: Flugplätze mit Ceiling aus dem METAR (ft AGL). Antippen für Details.</p>
+  <div id="map"></div>
+  <div class="slider"><span>Modellstunde</span><input type="range" id="hr" min="0" max="12" value="0" aria-label="Modellstunde"><b id="hrl">–</b></div>
+  <div class="legend"><span class="tag r">&lt; 500 ft / in Wolke</span><span class="tag a">500–1000 ft</span><span class="tag g">&gt; 1000 ft</span><span class="tag x">frei / keine Daten</span></div>
+</section>
 
 <section>
   <h2>Modell: Basis über den Kämmen, nächste 12 h</h2>
@@ -102,6 +120,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
 </section>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
 const FT=3.28084;
@@ -130,6 +149,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f0=v=>v==null||isNaN(v)?'–':Math.round(v).toLocaleString('de-DE');
 const hhmm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
+const ST={model:null,times:[],obs:[],met:[]};
 const cls=m=>m==null?'x':m<RED?'r':m<AMB?'a':'g';
 
 async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
@@ -158,11 +178,12 @@ async function loadModel(){
   try{S=await getJSON(base+sv);}catch(e){$('mx').innerHTML='<tbody><tr><td class="err">Modelldaten nicht erreichbar ('+esc(e.message)+')</td></tr></tbody>';return}
   try{P=await getJSON(base+pv);}catch(e){info='Druckflächen nicht verfügbar, Schätzung nur aus Boden-Spread. ';}
   S=Array.isArray(S)?S:[S];if(P)P=Array.isArray(P)?P:[P];
-  const times=S[0].hourly.time;
+  const times=S[0].hourly.time;ST.times=times;ST.model=[];
   let head='<tr><td class="lbl"><b>Punkt</b><small>Gelände · 0°-Grenze</small></td>'+times.map(t=>'<td><b>'+esc(t.slice(11,16))+'</b></td>').join('')+'</tr>';
   const rows=PTS.map((pt,i)=>{
     const s=S[i].hourly,p=P?P[i].hourly:null;
     const terr=pt.h??S[i].elevation;
+    const hrs=[];ST.model.push({pt,terr,fz:s.freezing_level_height[0],hrs});
     const cells=times.map((t,k)=>{
       const T=s.temperature_2m[k],Td=s.dew_point_2m[k],rh2=s.relative_humidity_2m[k],low=s.cloud_cover_low[k];
       let c=null;
@@ -174,10 +195,11 @@ async function loadModel(){
         c=ceilingFromProfile(prof,terr,S[i].elevation);
       }
       if(c==null&&T!=null&&Td!=null&&low>=50)c=S[i].elevation+(T-Td)*125;
-      if(low!=null&&low<30&&!(rh2>=97))return '<td class="x" title="tiefe Bewölkung '+f0(low)+' %">frei<small>'+f0(low)+' %</small></td>';
-      if(c==null)return '<td class="x">–</td>';
+      if(low!=null&&low<30&&!(rh2>=97)){hrs.push({c:'x',t:'frei',d:'tiefe Bewölkung '+f0(low)+' %'});return '<td class="x" title="tiefe Bewölkung '+f0(low)+' %">frei<small>'+f0(low)+' %</small></td>';}
+      if(c==null){hrs.push({c:'x',t:'–',d:'keine Schätzung'});return '<td class="x">–</td>';}
       const m=(c-terr)*FT;
       const sct=low!=null&&low<60?'?':'';
+      hrs.push({c:cls(m),t:m<50?'Wolke':'+'+f0(m)+sct,d:'Basis ca. '+f0(c*FT)+' ft MSL, Reserve '+(m<50?'keine':f0(m)+' ft')+', tiefe Bewölkung '+f0(low)+' %'});
       return '<td class="'+cls(m)+'" title="tiefe Bewölkung '+f0(low)+' %">'+(m<50?'in Wolke':'+'+f0(m)+sct)+'<small>'+f0(c*FT)+'</small></td>';
     }).join('');
     const fz=s.freezing_level_height[0];
@@ -189,6 +211,7 @@ async function loadModel(){
 
 /* ---------- Bergstationen ---------- */
 async function loadObs(){
+  ST.obs=[];
   const res=await Promise.allSettled(OBS.map(o=>getJSON('https://api.brightsky.dev/current_weather?lat='+o.lat+'&lon='+o.lon+'&max_dist=15000')));
   const seen=new Set(),rows=[];
   for(const r of res){
@@ -204,6 +227,7 @@ async function loadObs(){
     else if((vis!=null&&vis<5000)||(spr!=null&&spr<1)){st='knapp';c='a'}
     else if(vis==null&&spr==null){st='keine Daten';c='x'}
     else{st='frei';c='g'}
+    ST.obs.push({lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:'Höhe '+f0(h*FT)+' ft, Sicht '+(vis==null?'–':f0(vis)+' m')+', Spread '+(spr==null?'–':spr.toFixed(1)+' K')+', Basis ca. '+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft MSL'});
     rows.push({h,html:'<tr><td data-l="Station"><b>'+esc(src.station_name)+'</b></td><td class="n" data-l="Höhe">'+f0(h*FT)+' ft</td><td class="n" data-l="Sicht">'+(vis==null?'–':vis>=10000?'≥10 km':f0(vis)+' m')+(fb.visibility?' *':'')+'</td><td class="n" data-l="T / Td">'+(T??'–')+' / '+(Td??'–')+' °C</td><td class="n" data-l="Spread">'+(spr==null?'–':spr.toFixed(1)+' K')+'</td><td class="n" data-l="Basis ca.">'+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft</td><td data-l="Lage"><span class="tag '+c+'">'+st+'</span></td><td class="n" data-l="Zeit">'+esc(hhmm(new Date(w.timestamp)))+'</td></tr>'});
   }
   rows.sort((a,b)=>(b.h||0)-(a.h||0));
@@ -218,26 +242,57 @@ async function loadMetar(){
   let d;
   try{d=await getJSON('data/metar.json?'+Date.now());}catch(e){
     $('metar').tBodies[0].innerHTML='<tr><td class="err">Noch keine METAR-Datei. Die GitHub Action muss einmal gelaufen sein (siehe README).</td></tr>';return}
-  const tafs={};for(const t of d.taf||[])tafs[t.icaoId]=t.rawTAF;
+  ST.met=[];const tafs={};for(const t of d.taf||[])tafs[t.icaoId]=t.rawTAF;
   const now=Date.now()/1000;
   $('metarinfo').textContent='Abgerufen '+hhmm(new Date(d.generated))+' Uhr von aviationweather.gov über die GitHub Action.';
   $('metar').tBodies[0].innerHTML=(d.metar||[]).map(m=>{
     const cl=(m.clouds||[]).filter(c=>/BKN|OVC|OVX/.test(c.cover)&&c.base!=null);
-    const vv=/VV(\d{3})/.exec(m.rawOb||'');
-    let agl=cl.length?Math.min(...cl.map(c=>c.base)):vv?+vv[1]*100:null;
+    const vv=/ VV(\d{3}|\/\/\/)/.exec(m.rawOb||'');
+    let agl=cl.length?Math.min(...cl.map(c=>c.base)):vv?(vv[1]==='///'?0:+vv[1]*100):null;
+    const visN=parseFloat(m.visib),lowVis=!String(m.visib).endsWith('+')&&visN<1;
     const elevFt=m.elev!=null?m.elev*FT:null;
     const msl=agl!=null&&elevFt!=null?agl+elevFt:null;
-    const c=agl==null?'g':agl<800?'r':agl<1500?'a':'g';
+    const c=(agl!=null&&agl<800)||lowVis?'r':agl!=null&&agl<1500?'a':'g';
+    const lbl=agl==null?(lowVis?visKm(m.visib):'frei'):agl===0?'VV':f0(agl);
+    ST.met.push({lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,d:esc(m.name||'')+'<br><span class="raw">'+esc(m.rawOb)+'</span>'});
     const age=m.obsTime?Math.round((now-m.obsTime)/60):null;
     const taf=tafs[m.icaoId];
-    return '<tr><td data-l="Platz"><b>'+esc(m.icaoId)+'</b><br><small>'+esc(m.name||'')+'</small></td><td data-l="Ceiling AGL"><span class="tag '+c+'">'+(agl==null?'kein BKN/OVC':f0(agl)+' ft')+'</span></td><td class="n" data-l="Ceiling MSL">'+f0(msl)+' ft</td><td class="n" data-l="Sicht">'+esc(visKm(m.visib))+'</td><td class="n" data-l="Alter">'+(age==null?'–':age+' min')+'</td><td data-l="METAR"><div class="raw">'+esc(m.rawOb)+'</div>'+(taf?'<details><summary>TAF</summary><div class="raw">'+esc(taf)+'</div></details>':'')+'</td></tr>';
+    return '<tr><td data-l="Platz"><b>'+esc(m.icaoId)+'</b><br><small>'+esc(m.name||'')+'</small></td><td data-l="Ceiling AGL"><span class="tag '+c+'">'+(agl==null?(lowVis?'Sicht '+visKm(m.visib):'kein BKN/OVC'):agl===0?'VV (Boden in Wolke)':f0(agl)+' ft')+'</span></td><td class="n" data-l="Ceiling MSL">'+f0(msl)+' ft</td><td class="n" data-l="Sicht">'+esc(visKm(m.visib))+'</td><td class="n" data-l="Alter">'+(age==null?'–':age+' min')+'</td><td data-l="METAR"><div class="raw">'+esc(m.rawOb)+'</div>'+(taf?'<details><summary>TAF</summary><div class="raw">'+esc(taf)+'</div></details>':'')+'</td></tr>';
   }).join('')||'<tr><td>Keine METAR in der Datei.</td></tr>';
 }
+
+/* ---------- Karte ---------- */
+let MAP=null,LAY=null;
+function initMap(){
+  if(MAP||!window.L)return;
+  MAP=L.map('map',{zoomSnap:.5}).setView([50.95,8.1],8.5);
+  const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:15,attribution:'Karte: © OpenStreetMap-Mitwirkende, SRTM | Stil: © OpenTopoMap (CC-BY-SA)'});
+  const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'});
+  topo.addTo(MAP);L.control.layers({'Topo':topo,'Straßenkarte':osm}).addTo(MAP);
+  LAY=L.layerGroup().addTo(MAP);
+}
+function pin(lat,lon,kind,c,t,title,d){
+  if(lat==null||lon==null)return;
+  const icon=L.divIcon({className:'',iconSize:null,html:'<span class="pin '+kind+' '+c+'">'+esc(t)+'</span>'});
+  L.marker([lat,lon],{icon,title}).bindPopup('<b>'+esc(title)+'</b><br>'+d).addTo(LAY);
+}
+function drawMap(){
+  initMap();if(!MAP)return;
+  LAY.clearLayers();
+  const k=+$('hr').value;
+  $('hrl').textContent=ST.times[k]?ST.times[k].slice(11,16)+' LT':'–';
+  for(const o of ST.met)pin(o.lat,o.lon,'f',o.c,o.t,o.n,o.d);
+  for(const o of ST.obs)pin(o.lat,o.lon,'s',o.c,o.t,o.n,esc(o.d));
+  for(const m of ST.model||[]){const x=m.hrs[k];if(!x)continue;
+    pin(m.pt.lat,m.pt.lon,'k',x.c,x.t,m.pt.n,esc('Gelände '+f0(m.terr*FT)+' ft, 0°-Grenze '+f0(m.fz*FT)+' ft. '+x.d));}
+}
+$('hr').addEventListener('input',drawMap);
 
 async function loadAll(){
   $('stand').textContent='Lade Daten …';
   document.querySelectorAll('#obs+.note').forEach(n=>n.remove());
   await Promise.allSettled([loadModel(),loadObs(),loadMetar()]);
+  try{drawMap()}catch(e){$('map').textContent='Karte konnte nicht geladen werden.'}
   const d=new Date();
   $('stand').textContent='Stand '+hhmm(d)+' LT · '+d.toISOString().slice(11,16)+' UTC';
 }
