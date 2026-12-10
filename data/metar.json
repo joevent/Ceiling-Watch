@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T18:01:05.115128+00:00",
+ "generated": "2026-12-10T18:15:38.537572+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -70,7 +70,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-10T17:55:42.198Z",
+   "receiptTime": "2026-12-10T18:06:14.510Z",
    "obsTime": 1796925000,
    "reportTime": "2026-12-10T18:00:00.000Z",
    "temp": 6,
@@ -920,14 +920,14 @@
   },
   {
    "icaoId": "EDDL",
-   "dbPopTime": "2026-12-10T17:25:26.609Z",
-   "bulletinTime": "2026-12-10T17:00:00.000Z",
-   "issueTime": "2026-12-10T17:00:00.000Z",
+   "dbPopTime": "2026-12-10T18:12:01.805Z",
+   "bulletinTime": "2026-12-10T18:12:00.000Z",
+   "issueTime": "2026-12-10T17:58:00.000Z",
    "validTimeFrom": 1796925600,
    "validTimeTo": 1797033600,
-   "rawTAF": "TAF EDDL 101700Z 1018/1124 28013KT 9999 BKN020 TEMPO 1018/1101 SHRA BKN012TCU PROB30 TEMPO 1018/1022 30015G25KT PROB30 TEMPO 1021/1024 BKN007 BECMG 1100/1103 28008KT BECMG 1108/1111 28013KT PROB30 TEMPO 1112/1116 27015G25KT SHRA BKN015TCU BECMG 1117/1120 28008KT",
+   "rawTAF": "TAF COR EDDL 101758Z 1018/1124 31020G30KT 2500 TSRAGS BKN010CB BECMG 1018/1019 28013KT 9999 NSW BKN020 TEMPO 1019/1101 SHRA BKN012TCU PROB30 TEMPO 1019/1022 30015G25KT PROB30 TEMPO 1021/1024 BKN007 BECMG 1100/1103 28008KT BECMG 1108/1111 28013KT PROB30 TEMPO 1112/1116 27015G25KT SHRA BKN015TCU BECMG 1117/1120 28008KT",
    "mostRecent": 1,
-   "remarks": "",
+   "remarks": " COR",
    "lat": 51.296,
    "lon": 6.769,
    "elev": 37,
@@ -936,9 +936,36 @@
    "fcsts": [
     {
      "timeFrom": 1796925600,
-     "timeTo": 1796947200,
+     "timeTo": 1797033600,
      "timeBec": null,
      "fcstChange": null,
+     "probability": null,
+     "wdir": 310,
+     "wspd": 20,
+     "wgst": 30,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 1.55,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "TSRA TSGS",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1000,
+       "type": "CB"
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1796925600,
+     "timeTo": 1796947200,
+     "timeBec": 1796929200,
+     "fcstChange": "BECMG",
      "probability": null,
      "wdir": 280,
      "wspd": 13,
@@ -949,7 +976,7 @@
      "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": null,
+     "wxString": "NSW",
      "notDecoded": null,
      "clouds": [
       {
@@ -962,7 +989,7 @@
      "temp": []
     },
     {
-     "timeFrom": 1796925600,
+     "timeFrom": 1796929200,
      "timeTo": 1796950800,
      "timeBec": null,
      "fcstChange": "TEMPO",
@@ -989,7 +1016,7 @@
      "temp": []
     },
     {
-     "timeFrom": 1796925600,
+     "timeFrom": 1796929200,
      "timeTo": 1796940000,
      "timeBec": null,
      "fcstChange": "TEMPO",
@@ -1051,7 +1078,7 @@
      "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": null,
+     "wxString": "NSW",
      "notDecoded": null,
      "clouds": [
       {
@@ -1078,7 +1105,7 @@
      "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": null,
+     "wxString": "NSW",
      "notDecoded": null,
      "clouds": [
       {
@@ -1132,7 +1159,7 @@
      "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": null,
+     "wxString": "NSW",
      "notDecoded": null,
      "clouds": [
       {
