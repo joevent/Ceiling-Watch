@@ -404,10 +404,14 @@ let DEMDONE={};
 function elevAt(ll){const z=Math.min(15,Math.round(MAP.getZoom())),pt=MAP.project(ll,z),x=Math.floor(pt.x/256),y=Math.floor(pt.y/256),e=DEMDONE[z+'/'+x+'/'+y];
   return e?e[Math.floor(pt.y-y*256)*256+Math.floor(pt.x-x*256)]:null}
 function makeCloudLayer(){
-  const Lyr=L.GridLayer.extend({createTile(co,done){
+  const Lyr=L.GridLayer.extend({
+  // Leaflet 1.9 rundet die Zoomstufe in redraw() nicht: bei zoomSnap .5 kamen Kacheln wie 7.5/94/60 (404)
+  redraw(){if(this._map){$('demerr').textContent='';this._removeAllTiles();const tz=this._clampZoom(Math.round(this._map.getZoom()));
+    if(tz!==this._tileZoom){this._tileZoom=tz;this._updateLevels()}this._update()}return this},
+  createTile(co,done){
     const c=document.createElement('canvas');c.width=c.height=256;
     const k=+$('hr').value,z=Math.min(15,co.z);
-    if(co.z>15){setTimeout(()=>done(null,c));return c}
+    if(co.z>15||!Number.isInteger(co.z)){setTimeout(()=>done(null,c));return c}
     demTile(z,co.x,co.y).then(E=>{
       DEMDONE[z+'/'+co.x+'/'+co.y]=E;
       const cx=c.getContext('2d'),img=cx.createImageData(256,256),D=img.data;
