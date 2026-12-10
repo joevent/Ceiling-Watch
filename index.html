@@ -246,7 +246,9 @@ async function loadMetar(){
     $('metar').tBodies[0].innerHTML='<tr><td class="err">Noch keine METAR-Datei. Die GitHub Action muss einmal gelaufen sein (siehe README).</td></tr>';return}
   ST.met=[];const tafs={};for(const t of d.taf||[])tafs[t.icaoId]=t.rawTAF;
   const now=Date.now()/1000;
+  const ageMin=Math.round((Date.now()-new Date(d.generated))/60000);
   $('metarinfo').textContent='Abgerufen '+hhmm(new Date(d.generated))+' Uhr von aviationweather.gov über die GitHub Action.';
+  if(ageMin>45){$('metarinfo').innerHTML='<span class="err">METAR-Datei ist '+(ageMin>=120?Math.round(ageMin/60)+' h':ageMin+' min')+' alt, GitHub hat den automatischen Abruf verzögert. Aktuelle Meldungen: </span><a href="https://aviationweather.gov/data/metar/?ids=EDLW,EDGS,EDLP,EDDK,EDFH,ETHM&hours=0&include_taf=yes" target="_blank" rel="noopener">aviationweather.gov</a>';}
   $('metar').tBodies[0].innerHTML=(d.metar||[]).map(m=>{
     const cl=(m.clouds||[]).filter(c=>/BKN|OVC|OVX/.test(c.cover)&&c.base!=null);
     const vv=/ VV(\d{3}|\/\/\/)/.exec(m.rawOb||'');

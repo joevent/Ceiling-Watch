@@ -2,7 +2,8 @@ name: METAR aktualisieren
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # krumme Minuten: zur vollen/viertel Stunde wirft GitHub geplante Läufe oft weg
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
