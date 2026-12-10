@@ -70,6 +70,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
   <h2>Lagekarte</h2>
   <p class="note">Runde Marker: Kammpunkte aus dem Modell, Zahl = Reserve über Gelände in ft zur gewählten Stunde. Eckige Marker: DWD-Stationen jetzt. Gestrichelt: Flugplätze mit Ceiling aus dem METAR (ft AGL). Antippen für Details.</p>
   <div id="map"></div>
+  <p class="note" id="gridst">Modellraster wird geladen …</p>
   <div class="slider"><span>Modellstunde</span><input type="range" id="hr" min="0" max="12" value="0" aria-label="Modellstunde"><b id="hrl">–</b></div>
   <div class="legend"><span class="tag r">&lt; 500 ft / in Wolke</span><span class="tag a">500–1000 ft</span><span class="tag g">&gt; 1000 ft</span><span class="tag x">keine Daten</span></div>
   <p class="note"><b>Flächen:</b> rot = Gelände steckt in der Wolkenschicht, orange = weniger als 500 ft unter der Basis, blassblau = Gelände ragt über die Schicht hinaus. Die Schicht ist aus dem ICON-D2-Raster gerechnet und im Umkreis von ca. 25–30 km um jede Station und jeden Flugplatz auf die Messung gezogen; ab +4 h zählt nur noch das Modell. Karte antippen zeigt Basis und Obergrenze an dieser Stelle. Grobe Interpolation, keine Messung. <span class="err" id="demerr"></span></p>
@@ -154,7 +155,7 @@ const hhmm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',time
 const ST={model:null,times:[],obs:[],met:[],grid:null,fields:{}};
 const cls=m=>m==null?'x':m<RED?'r':m<AMB?'a':'g';
 
-async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function getJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok){let m='HTTP '+r.status;try{const j=await r.json();if(j.reason)m+=': '+j.reason}catch(e){}throw new Error(m)}return r.json()}
 
 /* ---------- Modell-Matrix ---------- */
 function ceilingFromProfile(prof,terrain,ground){
@@ -281,28 +282,33 @@ function layerFromProfile(prof,ground){
   return b==null?null:{b,t:4000};
 }
 async function loadGrid(){
+  try{await loadGrid0();ST.gridErr=null}catch(e){ST.gridErr=e.message||String(e)}
+  const g=$('gridst');if(g)g.innerHTML=ST.gridErr?'<span class="err">Modellraster nicht geladen ('+esc(ST.gridErr)+'). Flächen nur aus Stations- und METAR-Daten.</span>':'Modellraster: '+ST.grid.length+' Punkte geladen.';
+}
+async function loadGrid0(){
   try{const c=JSON.parse(localStorage.getItem('cw_grid3')||'null');if(c&&Date.now()-c.ts<60*60e3){ST.grid=c.g;return}}catch(e){}
   const pts=[];for(let la=GB.la0;la<=GB.la1+1e-6;la+=0.2)for(let lo=GB.lo0;lo<=GB.lo1+1e-6;lo+=0.25)pts.push([+la.toFixed(3),+lo.toFixed(3)]);
   const base='https://api.open-meteo.com/v1/dwd-icon?latitude='+pts.map(p=>p[0]).join(',')+'&longitude='+pts.map(p=>p[1]).join(',')+'&forecast_hours=13&timezone=Europe%2FBerlin&hourly=';
-  const [S,P]=await Promise.all([getJSON(base+'relative_humidity_2m,cloud_cover_low'),getJSON(base+LEV.map(l=>'relative_humidity_'+l+'hPa,geopotential_height_'+l+'hPa').join(','))]);
+  const [S0,P0]=await Promise.all([getJSON(base+'relative_humidity_2m,cloud_cover_low'),getJSON(base+LEV.map(l=>'relative_humidity_'+l+'hPa,geopotential_height_'+l+'hPa').join(','))]);
+  const S=Array.isArray(S0)?S0:[S0],P=Array.isArray(P0)?P0:[P0];if(S.length!==pts.length||!S[0].hourly)throw new Error('unerwartete Antwort');
   const g=pts.map((p,i)=>{const s=S[i].hourly,q=P[i].hourly,el=S[i].elevation;
     return {la:p[0],lo:p[1],L:s.time.map((_,k)=>{
-      if(s.relative_humidity_2m[k]>=97){const prof=LEV.map(l=>({z:q['geopotential_height_'+l+'hPa'][k],rh:q['relative_humidity_'+l+'hPa'][k]})).sort((a,b)=>(a.z??1e9)-(b.z??1e9));const r=layerFromProfile([{z:el,rh:100},...prof],el);return [-500,r?Math.round(r.t):el+300]}
+      if(s.relative_humidity_2m[k]>=97){const prof=LEV.map(l=>({z:q['geopotential_height_'+l+'hPa']?.[k],rh:q['relative_humidity_'+l+'hPa']?.[k]})).sort((a,b)=>(a.z??1e9)-(b.z??1e9));const r=layerFromProfile([{z:el,rh:100},...prof],el);return [-500,r?Math.round(r.t):el+300]}
       if(s.cloud_cover_low[k]!=null&&s.cloud_cover_low[k]<30)return null;
-      const prof=[{z:el,rh:s.relative_humidity_2m[k]}];for(const l of LEV)prof.push({z:q['geopotential_height_'+l+'hPa'][k],rh:q['relative_humidity_'+l+'hPa'][k]});
+      const prof=[{z:el,rh:s.relative_humidity_2m[k]}];for(const l of LEV)prof.push({z:q['geopotential_height_'+l+'hPa']?.[k],rh:q['relative_humidity_'+l+'hPa']?.[k]});
       prof.sort((a,b)=>(a.z??1e9)-(b.z??1e9));const r=layerFromProfile(prof,el);return r?[r.b-el<30?-500:Math.round(r.b),Math.round(r.t)]:null;})};});
   ST.grid=g;try{localStorage.setItem('cw_grid3',JSON.stringify({ts:Date.now(),g}))}catch(e){}
 }
 const km=(a,b,c,d)=>Math.hypot((a-c)*111.2,(b-d)*111.2*Math.cos(a*Math.PI/180));
 function modelAt(k,la,lo){
   // inverse Distanzgewichtung der Rasterpunkte; "keine Schicht" = 4000/4000 m
+  if(!ST.grid)return {b:4000,t:4000};
   let sb=0,st=0,sw=0;
   for(const p of ST.grid){const d=km(la,lo,p.la,p.lo);if(d>30)continue;const w=1/(d*d+4),v=p.L[k]||[4000,4000];sb+=w*v[0];st+=w*v[1];sw+=w}
   return sw?{b:sb/sw,t:st/sw}:null;
 }
 function buildField(k){
   if(ST.fields[k])return ST.fields[k];
-  if(!ST.grid)return null;
   const fade=Math.max(0,1-k/4); // Einfluss der Beobachtungen klingt über 4 h ab
   const all=[...ST.obs,...ST.met].filter(o=>o.h!=null&&o.lat!=null&&o.k!=='none');
   const corr=(L,la,lo)=>{let wb=0,wt=0,sw=.05;for(const o of L){const w=Math.exp(-((km(la,lo,o.la,o.lo)/25)**2));wb+=w*o.rb;wt+=w*o.rt;sw+=w}const n=sw>1?sw:1;return {b:wb/n,t:wt/n}};
@@ -356,7 +362,7 @@ function makeCloudLayer(){
   const Lyr=L.GridLayer.extend({createTile(co,done){
     const c=document.createElement('canvas');c.width=c.height=256;
     const k=+$('hr').value,z=Math.min(15,co.z);
-    if(co.z>15||!ST.grid){setTimeout(()=>done(null,c));return c}
+    if(co.z>15){setTimeout(()=>done(null,c));return c}
     demTile(z,co.x,co.y).then(E=>{
       DEMDONE[z+'/'+co.x+'/'+co.y]=E;
       const cx=c.getContext('2d'),img=cx.createImageData(256,256),D=img.data;
@@ -411,17 +417,19 @@ function drawMap(){
 }
 $('hr').addEventListener('input',drawMap);
 
-async function loadAll(){
+let LASTMX=0;
+async function loadAll(force){
   $('stand').textContent='Lade Daten …';
   document.querySelectorAll('#obs+.note').forEach(n=>n.remove());
-  await Promise.allSettled([loadModel(),loadObs(),loadMetar(),loadGrid()]);
+  const mx=force||Date.now()-LASTMX>30*60e3;if(mx)LASTMX=Date.now();
+  await Promise.allSettled([mx?loadModel():null,loadObs(),loadMetar(),loadGrid()]);
   ST.fields={};LASTK=-1;
   try{drawMap()}catch(e){$('map').textContent='Karte konnte nicht geladen werden.'}
   const d=new Date();
   $('stand').textContent='Stand '+hhmm(d)+' LT · '+d.toISOString().slice(11,16)+' UTC';
 }
-$('reload').addEventListener('click',loadAll);
-loadAll();
+$('reload').addEventListener('click',()=>loadAll(true));
+loadAll(true);
 setInterval(()=>{if(!document.hidden)loadAll()},10*60*1000); // im Hintergrund nicht abrufen (Open-Meteo-Kontingent)
 }
 </script>
