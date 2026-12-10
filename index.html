@@ -10,7 +10,7 @@
 <style>
 /* VOICE: nüchternes Briefing-Werkzeug, schnell lesbar auf dem Diensthandy
    IDEA: Instrumententafel / Wetterbriefing-Mappe
-   PICTURE: die Modell-Matrix Kammpunkte × Stunden mit Reserve über Gelände
+   PICTURE: die Modell-Matrix Vorhersagepunkte × Stunden mit Reserve über Gelände
    COLOUR: Nachtblau, Weiß, Ampel nur für Reserve
    TYPE/LAYOUT: Space Grotesk für Zahlen, Inter für Text; Bänder untereinander */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0b1020);--card:light-dark(#fff,#141b30);--ink:light-dark(#0d1426,#e8ecf6);--mute:light-dark(#5a6478,#93a0bb);--line:light-dark(#dde2ec,#26304a);--acc:#1240e0;--red:#d6322f;--amb:#e59a0b;--grn:#1f9d55;--redbg:light-dark(#fde4e3,#4a1717);--ambbg:light-dark(#fff1d6,#47330b);--grnbg:light-dark(#dff5e8,#0f3a24)}
@@ -45,15 +45,25 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
 .windy iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .err{color:var(--red);font-size:13px}
 #map{height:min(68vh,560px);border-radius:8px;border:1px solid var(--line);z-index:0}
-.pin{display:inline-block;white-space:nowrap;font:600 12px/1 "Space Grotesk",sans-serif;padding:4px 7px;border:2px solid #fff;box-shadow:0 1px 4px #0006;color:#fff}
-.pin.k{border-radius:99px;transform:translate(-50%,calc(-100% - 5px))}.pin.s{border-radius:3px;transform:translate(-50%,5px)}.pin.f{border-radius:3px;border-style:dashed;transform:translate(7px,-50%)}
-.pin.r{background:var(--red)}.pin.a{background:#c98500}.pin.g{background:var(--grn)}.pin.x{background:#6b7489}
-.pin small{font-weight:400;opacity:.9;margin-left:3px}
+.mk{display:inline-flex;align-items:center;gap:3px;transform:translate(-14px,-50%);white-space:nowrap}
+.mk.multi{background:#fff;border-radius:99px;padding:2px;box-shadow:0 1px 4px #0005}
+.mk .ic{box-shadow:0 1px 3px #0006}.mk.multi .ic{box-shadow:none}
+.ic{width:26px;height:26px;border-radius:50%;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:15px;height:15px}
+.ic.r{background:var(--red)}.ic.a{background:#c98500}.ic.g{background:var(--grn)}.ic.x{background:#6b7489}
+.mk .lb{display:none;font:600 12px/1 "Space Grotesk",sans-serif;background:#fff;color:#0d1426;padding:4px 7px;border-radius:99px;box-shadow:0 1px 3px #0004;margin-left:2px}
+#map.zl .mk .lb{display:inline-block}
 .slider{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .slider input{flex:1;min-width:200px;height:44px;accent-color:var(--acc)}
 .slider b{font-family:"Space Grotesk",sans-serif;min-width:9ch}
 .leaflet-popup-content{font:13px/1.45 Inter,sans-serif;max-width:290px}
-.pp p{margin:6px 0}.pps{color:#5a6478;font-size:12px}.ppq{margin-top:8px;padding-top:6px;border-top:1px solid #dde2ec;font-size:12px;color:#5a6478}.pp .raw{color:#333}
+.pp .hd{display:flex;gap:8px;align-items:center}.pp .hd b{font-size:14px}.pps{color:#5a6478;font-size:12px;line-height:1.3}
+.pp .lage{margin:8px 0;padding:7px 9px;border-radius:6px;font-size:13px}
+.lage.r{background:#fde4e3;color:#9b1c1a}.lage.a{background:#fff1d6;color:#7a4d00}.lage.g{background:#dff5e8;color:#145c34}.lage.x{background:#eceef2;color:#3d4556}
+.pp .kv{width:100%;font-size:13px;border-collapse:collapse}.pp .kv td{padding:2px 0;border:0}.pp .kv td:first-child{color:#5a6478}.pp .kv td:last-child{text-align:right}
+.pp details{margin-top:6px;font-size:12px}.pp .raw{color:#333;margin-top:4px}
+.ppq{margin-top:8px;padding-top:6px;border-top:1px solid #dde2ec;font-size:12px;color:#5a6478}
+.leaflet-popup-content hr{border:0;border-top:2px solid #dde2ec;margin:12px 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.windy{height:340px}}
 </style>
@@ -69,7 +79,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
 
 <section>
   <h2>Lagekarte</h2>
-  <p class="note">Runde Marker: Kammpunkte aus dem Modell, Zahl = Reserve über Gelände in ft zur gewählten Stunde. Eckige Marker: DWD-Stationen jetzt. Gestrichelt: Flugplätze mit Ceiling aus dem METAR (ft AGL). Antippen für Details.</p>
+  <p class="note">Symbole: Berg = Vorhersage aus dem Modell (zur gewählten Stunde), Mast = DWD-Messstation jetzt, Flugzeug = METAR. Die Farbe zeigt die Lage. Liegen Punkte dicht beieinander, werden sie zu einem Marker zusammengefasst. Zahlen erscheinen beim Hineinzoomen, Antippen zeigt Details und Quelle.</p>
   <div id="map"></div>
   <p class="note" id="gridst">Modellraster wird geladen …</p>
   <div class="slider"><span>Modellstunde</span><input type="range" id="hr" min="0" max="12" value="0" aria-label="Modellstunde"><b id="hrl">–</b></div>
@@ -127,7 +137,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
 <script>
 {
 const FT=3.28084;
-// Kammpunkte: h = Geländehöhe in m (null = Höhe aus Modell-DEM übernehmen)
+// Vorhersagepunkte: h = Geländehöhe in m (null = Höhe aus Modell-DEM übernehmen)
 const PTS=[
  {n:'Kahler Asten',r:'HSK',lat:51.180,lon:8.489,h:841},
  {n:'Langenberg (Niedersfeld)',r:'HSK',lat:51.276,lon:8.558,h:843},
@@ -138,7 +148,7 @@ const PTS=[
  {n:'Fuchskaute',r:'WW',lat:50.660,lon:8.103,h:657},
  {n:'Hachenburg',r:'WW',lat:50.660,lon:7.820,h:null},
  {n:'Montabaurer Höhe',r:'WW',lat:50.430,lon:7.800,h:null},
- {n:'Dortmund (Station)',r:'DO',lat:51.518,lon:7.612,h:null}
+ {n:'Dortmund',r:'DO',lat:51.518,lon:7.612,h:null}
 ];
 // DWD-Stationen (Bright Sky sucht die nächste Station im Umkreis)
 const OBS=[
@@ -153,9 +163,19 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f0=v=>v==null||isNaN(v)?'–':Math.round(v).toLocaleString('de-DE');
 const hhmm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
-// Popup: Titel, Untertitel, Zeilen (HTML, bereits escaped), Quelle (Text), Links [[Text,URL],...]
-const pop=(ti,sub,lines,quelle,links)=>'<div class="pp"><b>'+esc(ti)+'</b><div class="pps">'+esc(sub)+'</div>'+lines.filter(Boolean).map(l=>'<p>'+l+'</p>').join('')+'<div class="ppq">Quelle: '+esc(quelle)+(links||[]).map(([t,u])=>'<br><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>').join('')+'</div></div>';
-const ftm=m=>f0(m*FT)+' ft ('+f0(m)+' m)';
+const ICON={
+ k:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 20 9 8.5l4 6 2.5-3.5L21.5 20z"/></svg>',
+ s:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 10v11M8.5 21h7M9.2 6.8a4 4 0 0 1 5.6 0M6.4 4a8 8 0 0 1 11.2 0"/><circle cx="12" cy="9.3" r="1.3" fill="#fff"/></svg>',
+ f:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M10.6 3.3a1.4 1.4 0 0 1 2.8 0V9l7.6 4.4v2.1l-7.6-2.3v4.6l2.6 2v1.7L12 20.6l-4 .9v-1.7l2.6-2v-4.6L3 15.5v-2.1L10.6 9z"/></svg>'};
+const KIND={k:'Vorhersage',s:'Messstation',f:'METAR'};
+// Ein Abschnitt im Popup: Symbol + Name, Lage-Zeile in Ampelfarbe, Kennzahlen, Quelle mit Link
+const sect=it=>'<div class="pp"><div class="hd"><span class="ic '+it.c+'">'+ICON[it.kind]+'</span><div><b>'+esc(it.name)+'</b><div class="pps">'+esc(it.sub)+'</div></div></div>'
+ +'<div class="lage '+it.c+'">'+it.lage+'</div>'
+ +'<table class="kv">'+(it.kv||[]).filter(Boolean).map(([a,b])=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>').join('')+'</table>'
+ +(it.extra||'')
+ +'<div class="ppq">Quelle: '+esc(it.quelle)+(it.links||[]).map(([t,u])=>' · <a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>').join('')+'</div></div>';
+const fC=v=>v==null?'–':String(Math.round(v*10)/10).replace('.',',');
+m=>f0(m*FT)+' ft ('+f0(m)+' m)';
 const ST={model:null,times:[],obs:[],met:[],grid:null,fields:{}};
 const cls=m=>m==null?'x':m<RED?'r':m<AMB?'a':'g';
 
@@ -234,17 +254,16 @@ async function loadObs(){
     else if((vis!=null&&vis<5000)||(spr!=null&&spr<1)){st='knapp';c='a'}
     else if(vis==null&&spr==null){st='keine Daten';c='x'}
     else{st='frei';c='g'}
-    ST.obs.push({k:fb.visibility?'none':c==='r'?'in':c==='g'?'clear':'none',h,mar:100,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:(()=>{
+    ST.obs.push({k:fb.visibility?'none':c==='r'?'in':c==='g'?'clear':'none',h,mar:100,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',it:(()=>{
       const fbN=fb.visibility?((r.value.sources||[]).find(s=>s.id===fb.visibility)||{}).station_name:null;
-      const vtxt=vis==null?'keine Sichtmessung':vis>=10000?'10 km oder mehr':vis>=1000?(vis/1000).toFixed(1).replace('.',',')+' km':f0(vis)+' m';
-      const lage=fbN?'Diese Station misst selbst keine Sicht. Der Wert stammt von <b>'+esc(fbN)+'</b> und fließt deshalb nicht in die Wolkenschicht ein.'
-        :c==='r'?'<b>Die Station steckt in der Wolke bzw. im Nebel.</b> Die Wolkenbasis liegt hier auf oder unter Stationshöhe ('+ftm(h)+').'
-        :c==='a'?'Sicht eingeschränkt oder Luft fast gesättigt: Wolkenbasis vermutlich knapp über der Station, oder Dunst/Niederschlag.'
-        :c==='g'?'Station frei. Grobe Basis-Schätzung aus der Taupunktdifferenz: ca. '+f0(baseFt)+' ft MSL (bei Inversionslagen unzuverlässig).':'Keine verwertbaren Messwerte.';
-      return pop(src.station_name,'DWD-Wetterstation · '+ftm(h)+' · Messung '+hhmm(new Date(w.timestamp))+' Uhr',
-        ['Sicht: <b>'+vtxt+'</b>',lage,T!=null?'Temperatur '+String(T).replace('.',',')+' °C, Taupunkt '+String(Td).replace('.',',')+' °C'+(spr!=null?' (Differenz '+spr.toFixed(1).replace('.',',')+' K)':''):null],
-        'Deutscher Wetterdienst, aufbereitet von Bright Sky',
-        [['Messwerte dieser Station (Bright Sky)','https://api.brightsky.dev/current_weather?dwd_station_id='+encodeURIComponent(src.dwd_station_id||'')],['Über die Datenquelle','https://brightsky.dev']]);})()});
+      const vtxt=vis==null?'keine Messung':vis>=10000?'10 km oder mehr':vis>=1000?(vis/1000).toFixed(1).replace('.',',')+' km':f0(vis)+' m';
+      const lage=fbN?'Misst selbst keine Sicht. Der Wert stammt von '+esc(fbN)+' und wird hier nicht verwendet.'
+        :c==='r'?'Station steckt in der Wolke. Basis auf oder unter '+f0(h*FT)+' ft.'
+        :c==='a'?'Sicht eingeschränkt. Basis vermutlich knapp über der Station.'
+        :c==='g'?'Station frei. Basis grob geschätzt ca. '+f0(baseFt)+' ft.':'Keine verwertbaren Messwerte.';
+      return {kind:'s',c:fbN?'x':c,name:src.station_name,sub:'Messstation DWD · '+f0(h*FT)+' ft · '+hhmm(new Date(w.timestamp))+' Uhr',lage,
+        kv:[['Sicht',vtxt+(fbN?' (Nachbarstation)':'')],T!=null?['Temperatur / Taupunkt',fC(T)+' / '+fC(Td)+' °C']:null],
+        quelle:'DWD über Bright Sky',links:[['Messwerte ansehen','https://api.brightsky.dev/current_weather?dwd_station_id='+encodeURIComponent(src.dwd_station_id||'')]]};})()});
     rows.push({h,html:'<tr><td data-l="Station"><b>'+esc(src.station_name)+'</b></td><td class="n" data-l="Höhe">'+f0(h*FT)+' ft</td><td class="n" data-l="Sicht">'+(vis==null?'–':vis>=10000?'≥10 km':f0(vis)+' m')+(fb.visibility?' *':'')+'</td><td class="n" data-l="T / Td">'+(T??'–')+' / '+(Td??'–')+' °C</td><td class="n" data-l="Spread">'+(spr==null?'–':spr.toFixed(1)+' K')+'</td><td class="n" data-l="Basis ca.">'+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft</td><td data-l="Lage"><span class="tag '+c+'">'+st+'</span></td><td class="n" data-l="Zeit">'+esc(hhmm(new Date(w.timestamp)))+'</td></tr>'});
   }
   rows.sort((a,b)=>(b.h||0)-(a.h||0));
@@ -274,16 +293,16 @@ async function loadMetar(){
     const c=(agl!=null&&agl<800)||lowVis?'r':agl!=null&&agl<1500?'a':'g';
     const lbl=agl==null?(lowVis?visKm(m.visib):'frei'):agl===0?'VV':f0(agl);
     const cav=/CAVOK|NSC|SKC|CLR/.test(m.rawOb||'');
-    ST.met.push({k:(agl===0||(agl==null&&lowVis))?'in':agl!=null?'ceil':'clear',h:m.elev,B:agl!=null?m.elev+agl/FT:null,mar:cav?1500:300,lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,d:(()=>{
+    ST.met.push({k:(agl===0||(agl==null&&lowVis))?'in':agl!=null?'ceil':'clear',h:m.elev,B:agl!=null?m.elev+agl/FT:null,mar:cav?1500:300,lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,it:(()=>{
       const obsT=m.obsTime?new Date(m.obsTime*1000):null,ageM=obsT?Math.round((Date.now()-obsT)/60000):null;
-      const lage=agl===0?'<b>Vertikalsicht statt Wolkenbasis (VV):</b> Der Platz liegt im Nebel bzw. in der Wolke, die Basis reicht bis zum Boden.'
-        :agl!=null?'<b>Wolkenuntergrenze (BKN/OVC): '+f0(agl)+' ft über Platz</b> = ca. '+f0(msl)+' ft MSL.'
-        :lowVis?'<b>Kein Ceiling gemeldet, aber nur '+esc(visKm(m.visib))+' Sicht</b>: Nebel oder sehr tiefe Wolken am Platz.'
-        :cav?'CAVOK bzw. keine signifikanten Wolken: keine Wolken unter 5.000 ft über Platz.':'Keine geschlossene Wolkendecke (nur FEW/SCT) gemeldet.';
-      return pop(m.icaoId+' · '+(m.name||''),'Flugplatz · '+(elevFt!=null?f0(elevFt)+' ft':'–')+' · METAR '+(obsT?obsT.toISOString().slice(11,16)+' UTC'+(ageM!=null?' (vor '+ageM+' min)':''):''),
-        [lage,'Sicht: '+esc(visKm(m.visib)),'<span class="raw">'+esc(m.rawOb)+'</span>',tafs[m.icaoId]?'<details><summary>TAF</summary><span class="raw">'+esc(tafs[m.icaoId])+'</span></details>':null],
-        'METAR/TAF über aviationweather.gov (NOAA), abgerufen per GitHub-Action',
-        [['Aktuelles METAR/TAF '+m.icaoId,'https://aviationweather.gov/data/metar/?ids='+encodeURIComponent(m.icaoId)+'&hours=0&include_taf=yes']]);})()});
+      const lage=agl===0?'Platz liegt im Nebel bzw. in der Wolke (VV).'
+        :agl!=null?'Wolkenuntergrenze '+f0(agl)+' ft über Platz, ca. '+f0(msl)+' ft MSL.'
+        :lowVis?'Kein Ceiling gemeldet, aber nur '+esc(visKm(m.visib))+' Sicht: Nebel oder sehr tiefe Wolken.'
+        :cav?'CAVOK: keine Wolken unter 5.000 ft über Platz.':'Keine geschlossene Wolkendecke (nur FEW/SCT).';
+      return {kind:'f',c,name:m.icaoId+' '+(m.name||'').replace(/ Arpt.*$|,.*$/,''),sub:'Flugplatz · '+(elevFt!=null?f0(elevFt)+' ft':'–')+' · '+(obsT?obsT.toISOString().slice(11,16)+' UTC'+(ageM!=null?', vor '+ageM+' min':''):''),lage,
+        kv:[['Ceiling',agl==null?'keins':agl===0?'VV (Boden)':f0(agl)+' ft AGL'],['Sicht',visKm(m.visib)]],
+        extra:'<details><summary>METAR'+(tafs[m.icaoId]?' und TAF':'')+'</summary><div class="raw">'+esc(m.rawOb)+(tafs[m.icaoId]?'<br><br>'+esc(tafs[m.icaoId]):'')+'</div></details>',
+        quelle:'aviationweather.gov',links:[['METAR/TAF ansehen','https://aviationweather.gov/data/metar/?ids='+encodeURIComponent(m.icaoId)+'&hours=0&include_taf=yes']]};})()});
     const age=m.obsTime?Math.round((now-m.obsTime)/60):null;
     const taf=tafs[m.icaoId];
     return '<tr><td data-l="Platz"><b>'+esc(m.icaoId)+'</b><br><small>'+esc(m.name||'')+'</small></td><td data-l="Ceiling AGL"><span class="tag '+c+'">'+(agl==null?(lowVis?'Sicht '+visKm(m.visib):'kein BKN/OVC'):agl===0?'VV (Boden in Wolke)':f0(agl)+' ft')+'</span></td><td class="n" data-l="Ceiling MSL">'+f0(msl)+' ft</td><td class="n" data-l="Sicht">'+esc(visKm(m.visib))+'</td><td class="n" data-l="Alter">'+(age==null?'–':age+' min')+'</td><td data-l="METAR"><div class="raw">'+esc(m.rawOb)+'</div>'+(taf?'<details><summary>TAF</summary><div class="raw">'+esc(taf)+'</div></details>':'')+'</td></tr>';
@@ -417,15 +436,23 @@ function initMap(){
   const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap-Mitwirkende'});
   topo.addTo(MAP);
   LAY=L.layerGroup().addTo(MAP);
+  const zl=()=>$('map').classList.toggle('zl',MAP.getZoom()>=10);zl();MAP.on('zoomend',()=>{zl();drawMap()});
   CLOUD=makeCloudLayer().addTo(MAP);
   L.control.layers({'Topo':topo,'Straßenkarte':osm},{'Wolkenschicht über Gelände':CLOUD,'Marker':LAY},{collapsed:true}).addTo(MAP);
   MAP.on('click',e=>{const f=fieldAt(+$('hr').value,e.latlng.lat,e.latlng.lng),el=elevAt(e.latlng);L.popup().setLatLng(e.latlng).setContent((el!=null?'Gelände ca. '+f0(el*FT)+' ft<br>':'')+(!f?'Außerhalb des Rasters':f.t-f.b<30?'Keine tiefe Wolkenschicht':'Schicht ca. '+(f.b<0?'Boden':f0(f.b*FT))+' bis '+f0(f.t*FT)+' ft MSL')+'<br><small>Modell + Beobachtungen interpoliert</small>').openOn(MAP)});
 }
-function pin(lat,lon,kind,c,t,title,d){
-  if(lat==null||lon==null)return;
-  const icon=L.divIcon({className:'',iconSize:null,html:'<span class="pin '+kind+' '+c+'">'+esc(t)+'</span>'});
-  L.marker([lat,lon],{icon,title}).bindPopup(d,{maxWidth:300}).addTo(LAY);
-  L.circleMarker([lat,lon],{radius:3,weight:1,color:'#fff',fillColor:'#111',fillOpacity:1,interactive:false}).addTo(LAY);
+function drawItems(items){
+  // Marker, die auf dem Bildschirm näher als 34 px beieinander liegen, werden zu einem zusammengefasst
+  const z=MAP.getZoom(),groups=[];
+  for(const it of items){if(it.lat==null||it.lon==null)continue;const p=MAP.project([it.lat,it.lon],z);
+    const g=groups.find(g=>g.p.distanceTo(p)<34);if(g)g.its.push(it);else groups.push({p,its:[it],ll:[it.lat,it.lon]});}
+  const ord={f:0,s:1,k:2};
+  for(const g of groups){g.its.sort((a,b)=>ord[a.kind]-ord[b.kind]);
+    const icons=g.its.map(it=>'<span class="ic '+it.c+'" title="'+esc(KIND[it.kind])+'">'+ICON[it.kind]+'</span>').join('');
+    const lbl=g.its.filter(it=>it.label).map(it=>esc(it.label)).join(' · ');
+    const html='<div class="mk'+(g.its.length>1?' multi':'')+'">'+icons+(lbl?'<span class="lb">'+lbl+'</span>':'')+'</div>';
+    L.marker(g.ll,{icon:L.divIcon({className:'',iconSize:null,html}),title:g.its.map(i=>i.name).join(', ')})
+     .bindPopup(g.its.map(sect).join('<hr>'),{maxWidth:310,autoPanPadding:[20,20]}).addTo(LAY);}
 }
 function drawMap(){
   initMap();if(!MAP)return;
@@ -433,19 +460,19 @@ function drawMap(){
   const k=+$('hr').value;
   if(CLOUD&&k!==LASTK){LASTK=k;CLOUD.redraw();}
   $('hrl').textContent=ST.times[k]?ST.times[k].slice(11,16)+' LT':'–';
-  for(const o of ST.met)pin(o.lat,o.lon,'f',o.c,o.t,o.n,o.d);
-  for(const o of ST.obs)pin(o.lat,o.lon,'s',o.c,o.t,o.n,o.d);
+  const items=[];
+  for(const o of [...ST.met,...ST.obs])items.push({...o.it,lat:o.lat,lon:o.lon,label:o.t});
   for(const m of ST.model||[]){const x=m.hrs[k];if(!x)continue;
     const tl=ST.times[k]?ST.times[k].slice(11,16)+' Uhr':'';
-    const lage=x.free?'<b>Kaum tiefe Wolken</b> (tiefe Bedeckung '+f0(x.low)+' %).'
+    const lage=x.free?'Kaum tiefe Wolken erwartet.'
       :x.none?'Das Modell liefert hier keine Wolkenbasis.'
-      :x.mar<50?'<b>Gelände steckt in der Wolke.</b> Modell-Basis ca. '+f0(x.base*FT)+' ft MSL, also auf oder unter Gipfelhöhe.'
-      :'<b>Wolkenbasis ca. '+f0(x.base*FT)+' ft MSL</b>, das sind etwa <b>'+f0(x.mar)+' ft über dem Gelände</b>.'+(x.low<60?' Tiefe Bedeckung nur '+f0(x.low)+' %, eher aufgelockert.':'');
+      :x.mar<50?'Gelände steckt laut Modell in der Wolke.'
+      :'Basis ca. '+f0(x.base*FT)+' ft, '+f0(x.mar)+' ft über Gelände.'+(x.low<60?' Eher aufgelockert.':'');
     const fz=m.fz?.[k];
-    pin(m.pt.lat,m.pt.lon,'k',x.c,x.t,m.pt.n,pop(m.pt.n,'Kammpunkt · Gelände '+ftm(m.terr)+' · Vorhersage für '+tl,
-      [lage,fz!=null?'0°-Grenze: ca. '+f0(fz*FT)+' ft MSL'+(fz<m.terr+300?' (Vereisungsgefahr in der Wolke)':''):null,'<small>Basis = unterste Modellschicht mit mindestens 95 % Luftfeuchte. Modellwert, keine Messung.</small>'],
-      'DWD ICON-D2 über Open-Meteo',
-      [['Modellwerte für diesen Punkt (Open-Meteo)','https://api.open-meteo.com/v1/dwd-icon?latitude='+m.pt.lat+'&longitude='+m.pt.lon+'&hourly=cloud_cover_low,relative_humidity_2m,freezing_level_height&forecast_hours=13&timezone=Europe%2FBerlin'],['Zum Vergleich: Windy Cloud base','https://www.windy.com/-Cloud-base-cbase?cbase,'+m.pt.lat+','+m.pt.lon+',11']]));}
+    items.push({kind:'k',c:x.c,lat:m.pt.lat,lon:m.pt.lon,label:x.t,name:m.pt.n,sub:'Vorhersage für '+tl+' · Gelände '+f0(m.terr*FT)+' ft',lage,
+      kv:[['Wolkenbasis',x.base!=null?f0(x.base*FT)+' ft MSL':'–'],['Tiefe Bedeckung',x.low!=null?f0(x.low)+' %':'–'],fz!=null?['0°-Grenze',f0(fz*FT)+' ft'+(fz<m.terr+300?' (Vereisung möglich)':'')]:null],
+      quelle:'DWD ICON-D2 über Open-Meteo, Modellwert',links:[['Modellwerte','https://api.open-meteo.com/v1/dwd-icon?latitude='+m.pt.lat+'&longitude='+m.pt.lon+'&hourly=cloud_cover_low,relative_humidity_2m,freezing_level_height&forecast_hours=13&timezone=Europe%2FBerlin'],['Windy','https://www.windy.com/-Cloud-base-cbase?cbase,'+m.pt.lat+','+m.pt.lon+',11']]});}
+  drawItems(items);
 }
 $('hr').addEventListener('input',drawMap);
 
