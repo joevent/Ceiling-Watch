@@ -84,7 +84,7 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
   <p class="note" id="gridst">Modellraster wird geladen …</p>
   <div class="slider"><span>Modellstunde</span><input type="range" id="hr" min="0" max="12" value="0" aria-label="Modellstunde"><b id="hrl">–</b></div>
   <div class="legend"><span class="tag r">&lt; 500 ft / in Wolke</span><span class="tag a">500–1000 ft</span><span class="tag g">&gt; 1000 ft</span><span class="tag x">keine Daten</span></div>
-  <p class="note"><b>Flächen:</b> rot = Gelände steckt in der Wolkenschicht, orange = weniger als 500 ft unter der Basis, blassblau = Gelände ragt über die Schicht hinaus. Die Schicht ist aus dem ICON-D2-Raster gerechnet und im Umkreis von ca. 25–30 km um jede Station und jeden Flugplatz auf die Messung gezogen; ab +4 h zählt nur noch das Modell. Karte antippen zeigt Basis und Obergrenze an dieser Stelle. Grobe Interpolation, keine Messung. <span class="err" id="demerr"></span></p>
+  <p class="note"><b>Flächen:</b> rot = Gelände steckt in der Wolkenschicht, orange = weniger als 500 ft unter der Basis, blassblau = Gelände ragt über die Schicht hinaus. Die Schicht ist aus dem ICON-D2-Raster gerechnet und im Umkreis von ca. 40–60 km um jede Station und jeden Flugplatz auf die Messung gezogen; ab +4 h zählt nur noch das Modell. Karte antippen zeigt Basis und Obergrenze an dieser Stelle. Grobe Interpolation, keine Messung. <span class="err" id="demerr"></span></p>
 </section>
 
 <section>
@@ -254,7 +254,8 @@ async function loadObs(){
     else if((vis!=null&&vis<5000)||(spr!=null&&spr<1)){st='knapp';c='a'}
     else if(vis==null&&spr==null){st='keine Daten';c='x'}
     else{st='frei';c='g'}
-    ST.obs.push({k:fb.visibility?'none':c==='r'?'in':c==='g'?'clear':'none',h,mar:100,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',it:(()=>{
+    const oldS=Date.now()-new Date(w.timestamp)>2*3600e3;
+    ST.obs.push({k:fb.visibility||oldS?'none':c==='r'?'in':c==='g'?'clear':'none',h,mar:100,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',it:(()=>{
       const fbN=fb.visibility?((r.value.sources||[]).find(s=>s.id===fb.visibility)||{}).station_name:null;
       const vtxt=vis==null?'keine Messung':vis>=10000?'10 km oder mehr':vis>=1000?(vis/1000).toFixed(1).replace('.',',')+' km':f0(vis)+' m';
       const lage=fbN?'Misst selbst keine Sicht. Der Wert stammt von '+esc(fbN)+' und wird hier nicht verwendet.'
@@ -293,13 +294,15 @@ async function loadMetar(){
     const c=(agl!=null&&agl<800)||lowVis?'r':agl!=null&&agl<1500?'a':'g';
     const lbl=agl==null?(lowVis?visKm(m.visib):'frei'):agl===0?'VV':f0(agl);
     const cav=/CAVOK|NSC|SKC|CLR/.test(m.rawOb||'');
-    ST.met.push({k:(agl===0||(agl==null&&lowVis))?'in':agl!=null?'ceil':'clear',h:m.elev,B:agl!=null?m.elev+agl/FT:null,mar:cav?1500:300,lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,it:(()=>{
+    const old=m.obsTime&&(Date.now()/1000-m.obsTime)>90*60;
+    ST.met.push({k:old?'none':(agl===0||(agl==null&&lowVis))?'in':agl!=null?'ceil':'clear',h:m.elev,B:agl!=null?m.elev+agl/FT:null,mar:cav?1500:300,lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,it:(()=>{
       const obsT=m.obsTime?new Date(m.obsTime*1000):null,ageM=obsT?Math.round((Date.now()-obsT)/60000):null;
-      const lage=agl===0?'Platz liegt im Nebel bzw. in der Wolke (VV).'
+      const lage=old?'Veraltet: Meldung ist '+Math.round(ageM/60)+' h alt und wird nicht verwendet.'
+        :agl===0?'Platz liegt im Nebel bzw. in der Wolke (VV).'
         :agl!=null?'Wolkenuntergrenze '+f0(agl)+' ft über Platz, ca. '+f0(msl)+' ft MSL.'
         :lowVis?'Kein Ceiling gemeldet, aber nur '+esc(visKm(m.visib))+' Sicht: Nebel oder sehr tiefe Wolken.'
         :cav?'CAVOK: keine Wolken unter 5.000 ft über Platz.':'Keine geschlossene Wolkendecke (nur FEW/SCT).';
-      return {kind:'f',c,name:m.icaoId+' '+(m.name||'').replace(/ Arpt.*$|,.*$/,''),sub:'Flugplatz · '+(elevFt!=null?f0(elevFt)+' ft':'–')+' · '+(obsT?obsT.toISOString().slice(11,16)+' UTC'+(ageM!=null?', vor '+ageM+' min':''):''),lage,
+      return {kind:'f',c:old?'x':c,name:m.icaoId+' '+(m.name||'').replace(/ Arpt.*$|,.*$/,''),sub:'Flugplatz · '+(elevFt!=null?f0(elevFt)+' ft':'–')+' · '+(obsT?obsT.toISOString().slice(11,16)+' UTC'+(ageM!=null?', vor '+ageM+' min':''):''),lage,
         kv:[['Ceiling',agl==null?'keins':agl===0?'VV (Boden)':f0(agl)+' ft AGL'],['Sicht',visKm(m.visib)]],
         extra:'<details><summary>METAR'+(tafs[m.icaoId]?' und TAF':'')+'</summary><div class="raw">'+esc(m.rawOb)+(tafs[m.icaoId]?'<br><br>'+esc(tafs[m.icaoId]):'')+'</div></details>',
         quelle:'aviationweather.gov',links:[['METAR/TAF ansehen','https://aviationweather.gov/data/metar/?ids='+encodeURIComponent(m.icaoId)+'&hours=0&include_taf=yes']]};})()});
@@ -353,7 +356,7 @@ function buildField(k){
   if(ST.fields[k])return ST.fields[k];
   const fade=Math.max(0,1-k/4); // Einfluss der Beobachtungen klingt über 4 h ab
   const all=[...ST.obs,...ST.met].filter(o=>o.h!=null&&o.lat!=null&&o.k!=='none');
-  const corr=(L,la,lo)=>{let wb=0,wt=0,sw=.05;for(const o of L){const w=Math.exp(-((km(la,lo,o.la,o.lo)/25)**2));wb+=w*o.rb;wt+=w*o.rt;sw+=w}const n=sw>1?sw:1;return {b:wb/n,t:wt/n}};
+  const corr=(L,la,lo)=>{let wb=0,wt=0,sw=.05;for(const o of L){const w=Math.exp(-((km(la,lo,o.la,o.lo)/45)**2)); /* 45 km: Messungen prägen die Region, nicht nur einen Kreis */wb+=w*o.rb;wt+=w*o.rt;sw+=w}const n=sw>1?sw:1;return {b:wb/n,t:wt/n}};
   // Stufe 1: harte Messungen (in der Wolke, gemessenes Ceiling)
   const hard=[],H1=[];
   for(const o of all){if(o.k==='clear')continue;const m=modelAt(k,o.lat,o.lon);if(!m)continue;
