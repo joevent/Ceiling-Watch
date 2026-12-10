@@ -52,7 +52,8 @@ details summary{cursor:pointer;color:var(--acc);font-size:13px}
 .slider{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .slider input{flex:1;min-width:200px;height:44px;accent-color:var(--acc)}
 .slider b{font-family:"Space Grotesk",sans-serif;min-width:9ch}
-.leaflet-popup-content{font:13px/1.45 Inter,sans-serif}
+.leaflet-popup-content{font:13px/1.45 Inter,sans-serif;max-width:290px}
+.pp p{margin:6px 0}.pps{color:#5a6478;font-size:12px}.ppq{margin-top:8px;padding-top:6px;border-top:1px solid #dde2ec;font-size:12px;color:#5a6478}.pp .raw{color:#333}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.windy{height:340px}}
 </style>
@@ -152,6 +153,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f0=v=>v==null||isNaN(v)?'–':Math.round(v).toLocaleString('de-DE');
 const hhmm=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
+// Popup: Titel, Untertitel, Zeilen (HTML, bereits escaped), Quelle (Text), Links [[Text,URL],...]
+const pop=(ti,sub,lines,quelle,links)=>'<div class="pp"><b>'+esc(ti)+'</b><div class="pps">'+esc(sub)+'</div>'+lines.filter(Boolean).map(l=>'<p>'+l+'</p>').join('')+'<div class="ppq">Quelle: '+esc(quelle)+(links||[]).map(([t,u])=>'<br><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>').join('')+'</div></div>';
+const ftm=m=>f0(m*FT)+' ft ('+f0(m)+' m)';
 const ST={model:null,times:[],obs:[],met:[],grid:null,fields:{}};
 const cls=m=>m==null?'x':m<RED?'r':m<AMB?'a':'g';
 
@@ -186,7 +190,7 @@ async function loadModel(){
   const rows=PTS.map((pt,i)=>{
     const s=S[i].hourly,p=P?P[i].hourly:null;
     const terr=pt.h??S[i].elevation;
-    const hrs=[];ST.model.push({pt,terr,fz:s.freezing_level_height[0],hrs});
+    const hrs=[];ST.model.push({pt,terr,fz:s.freezing_level_height,hrs});
     const cells=times.map((t,k)=>{
       const T=s.temperature_2m[k],Td=s.dew_point_2m[k],rh2=s.relative_humidity_2m[k],low=s.cloud_cover_low[k];
       let c=null;
@@ -198,11 +202,11 @@ async function loadModel(){
         c=ceilingFromProfile(prof,terr,S[i].elevation);
       }
       if(c==null&&T!=null&&Td!=null&&low>=50)c=S[i].elevation+(T-Td)*125;
-      if(low!=null&&low<30&&!(rh2>=97)){hrs.push({c:'g',t:'frei',d:'tiefe Bewölkung '+f0(low)+' %'});return '<td class="g" title="tiefe Bewölkung '+f0(low)+' %">frei<small>'+f0(low)+' %</small></td>';}
-      if(c==null){hrs.push({c:'x',t:'–',d:'keine Schätzung'});return '<td class="x">–</td>';}
+      if(low!=null&&low<30&&!(rh2>=97)){hrs.push({c:'g',t:'frei',free:true,low});return '<td class="g" title="tiefe Bewölkung '+f0(low)+' %">frei<small>'+f0(low)+' %</small></td>';}
+      if(c==null){hrs.push({c:'x',t:'–',none:true,low});return '<td class="x">–</td>';}
       const m=(c-terr)*FT;
       const sct=low!=null&&low<60?'?':'';
-      hrs.push({c:cls(m),t:m<50?'Wolke':'+'+f0(m)+sct,d:'Basis ca. '+f0(c*FT)+' ft MSL, Reserve '+(m<50?'keine':f0(m)+' ft')+', tiefe Bewölkung '+f0(low)+' %'});
+      hrs.push({c:cls(m),t:m<50?'Wolke':'+'+f0(m)+sct,base:c,mar:m,low});
       return '<td class="'+cls(m)+'" title="tiefe Bewölkung '+f0(low)+' %">'+(m<50?'in Wolke':'+'+f0(m)+sct)+'<small>'+f0(c*FT)+'</small></td>';
     }).join('');
     const fz=s.freezing_level_height[0];
@@ -230,7 +234,17 @@ async function loadObs(){
     else if((vis!=null&&vis<5000)||(spr!=null&&spr<1)){st='knapp';c='a'}
     else if(vis==null&&spr==null){st='keine Daten';c='x'}
     else{st='frei';c='g'}
-    ST.obs.push({k:fb.visibility?'none':c==='r'?'in':c==='g'?'clear':'none',h,mar:100,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:'Höhe '+f0(h*FT)+' ft, Sicht '+(vis==null?'–':f0(vis)+' m')+', Spread '+(spr==null?'–':spr.toFixed(1)+' K')+', Basis ca. '+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft MSL'});
+    ST.obs.push({k:fb.visibility?'none':c==='r'?'in':c==='g'?'clear':'none',h,mar:100,lat:src.lat,lon:src.lon,n:src.station_name,c,t:c==='r'?'Wolke':vis==null?st:vis>=10000?'≥10km':(vis/1000).toFixed(1)+'km',d:(()=>{
+      const fbN=fb.visibility?((r.value.sources||[]).find(s=>s.id===fb.visibility)||{}).station_name:null;
+      const vtxt=vis==null?'keine Sichtmessung':vis>=10000?'10 km oder mehr':vis>=1000?(vis/1000).toFixed(1).replace('.',',')+' km':f0(vis)+' m';
+      const lage=fbN?'Diese Station misst selbst keine Sicht. Der Wert stammt von <b>'+esc(fbN)+'</b> und fließt deshalb nicht in die Wolkenschicht ein.'
+        :c==='r'?'<b>Die Station steckt in der Wolke bzw. im Nebel.</b> Die Wolkenbasis liegt hier auf oder unter Stationshöhe ('+ftm(h)+').'
+        :c==='a'?'Sicht eingeschränkt oder Luft fast gesättigt: Wolkenbasis vermutlich knapp über der Station, oder Dunst/Niederschlag.'
+        :c==='g'?'Station frei. Grobe Basis-Schätzung aus der Taupunktdifferenz: ca. '+f0(baseFt)+' ft MSL (bei Inversionslagen unzuverlässig).':'Keine verwertbaren Messwerte.';
+      return pop(src.station_name,'DWD-Wetterstation · '+ftm(h)+' · Messung '+hhmm(new Date(w.timestamp))+' Uhr',
+        ['Sicht: <b>'+vtxt+'</b>',lage,T!=null?'Temperatur '+String(T).replace('.',',')+' °C, Taupunkt '+String(Td).replace('.',',')+' °C'+(spr!=null?' (Differenz '+spr.toFixed(1).replace('.',',')+' K)':''):null],
+        'Deutscher Wetterdienst, aufbereitet von Bright Sky',
+        [['Messwerte dieser Station (Bright Sky)','https://api.brightsky.dev/current_weather?dwd_station_id='+encodeURIComponent(src.dwd_station_id||'')],['Über die Datenquelle','https://brightsky.dev']]);})()});
     rows.push({h,html:'<tr><td data-l="Station"><b>'+esc(src.station_name)+'</b></td><td class="n" data-l="Höhe">'+f0(h*FT)+' ft</td><td class="n" data-l="Sicht">'+(vis==null?'–':vis>=10000?'≥10 km':f0(vis)+' m')+(fb.visibility?' *':'')+'</td><td class="n" data-l="T / Td">'+(T??'–')+' / '+(Td??'–')+' °C</td><td class="n" data-l="Spread">'+(spr==null?'–':spr.toFixed(1)+' K')+'</td><td class="n" data-l="Basis ca.">'+(c==='r'?'≤ '+f0(h*FT):f0(baseFt))+' ft</td><td data-l="Lage"><span class="tag '+c+'">'+st+'</span></td><td class="n" data-l="Zeit">'+esc(hhmm(new Date(w.timestamp)))+'</td></tr>'});
   }
   rows.sort((a,b)=>(b.h||0)-(a.h||0));
@@ -260,7 +274,16 @@ async function loadMetar(){
     const c=(agl!=null&&agl<800)||lowVis?'r':agl!=null&&agl<1500?'a':'g';
     const lbl=agl==null?(lowVis?visKm(m.visib):'frei'):agl===0?'VV':f0(agl);
     const cav=/CAVOK|NSC|SKC|CLR/.test(m.rawOb||'');
-    ST.met.push({k:(agl===0||(agl==null&&lowVis))?'in':agl!=null?'ceil':'clear',h:m.elev,B:agl!=null?m.elev+agl/FT:null,mar:cav?1500:300,lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,d:esc(m.name||'')+'<br><span class="raw">'+esc(m.rawOb)+'</span>'});
+    ST.met.push({k:(agl===0||(agl==null&&lowVis))?'in':agl!=null?'ceil':'clear',h:m.elev,B:agl!=null?m.elev+agl/FT:null,mar:cav?1500:300,lat:m.lat,lon:m.lon,n:m.icaoId,c,t:m.icaoId+' '+lbl,d:(()=>{
+      const obsT=m.obsTime?new Date(m.obsTime*1000):null,ageM=obsT?Math.round((Date.now()-obsT)/60000):null;
+      const lage=agl===0?'<b>Vertikalsicht statt Wolkenbasis (VV):</b> Der Platz liegt im Nebel bzw. in der Wolke, die Basis reicht bis zum Boden.'
+        :agl!=null?'<b>Wolkenuntergrenze (BKN/OVC): '+f0(agl)+' ft über Platz</b> = ca. '+f0(msl)+' ft MSL.'
+        :lowVis?'<b>Kein Ceiling gemeldet, aber nur '+esc(visKm(m.visib))+' Sicht</b>: Nebel oder sehr tiefe Wolken am Platz.'
+        :cav?'CAVOK bzw. keine signifikanten Wolken: keine Wolken unter 5.000 ft über Platz.':'Keine geschlossene Wolkendecke (nur FEW/SCT) gemeldet.';
+      return pop(m.icaoId+' · '+(m.name||''),'Flugplatz · '+(elevFt!=null?f0(elevFt)+' ft':'–')+' · METAR '+(obsT?obsT.toISOString().slice(11,16)+' UTC'+(ageM!=null?' (vor '+ageM+' min)':''):''),
+        [lage,'Sicht: '+esc(visKm(m.visib)),'<span class="raw">'+esc(m.rawOb)+'</span>',tafs[m.icaoId]?'<details><summary>TAF</summary><span class="raw">'+esc(tafs[m.icaoId])+'</span></details>':null],
+        'METAR/TAF über aviationweather.gov (NOAA), abgerufen per GitHub-Action',
+        [['Aktuelles METAR/TAF '+m.icaoId,'https://aviationweather.gov/data/metar/?ids='+encodeURIComponent(m.icaoId)+'&hours=0&include_taf=yes']]);})()});
     const age=m.obsTime?Math.round((now-m.obsTime)/60):null;
     const taf=tafs[m.icaoId];
     return '<tr><td data-l="Platz"><b>'+esc(m.icaoId)+'</b><br><small>'+esc(m.name||'')+'</small></td><td data-l="Ceiling AGL"><span class="tag '+c+'">'+(agl==null?(lowVis?'Sicht '+visKm(m.visib):'kein BKN/OVC'):agl===0?'VV (Boden in Wolke)':f0(agl)+' ft')+'</span></td><td class="n" data-l="Ceiling MSL">'+f0(msl)+' ft</td><td class="n" data-l="Sicht">'+esc(visKm(m.visib))+'</td><td class="n" data-l="Alter">'+(age==null?'–':age+' min')+'</td><td data-l="METAR"><div class="raw">'+esc(m.rawOb)+'</div>'+(taf?'<details><summary>TAF</summary><div class="raw">'+esc(taf)+'</div></details>':'')+'</td></tr>';
@@ -401,7 +424,7 @@ function initMap(){
 function pin(lat,lon,kind,c,t,title,d){
   if(lat==null||lon==null)return;
   const icon=L.divIcon({className:'',iconSize:null,html:'<span class="pin '+kind+' '+c+'">'+esc(t)+'</span>'});
-  L.marker([lat,lon],{icon,title}).bindPopup('<b>'+esc(title)+'</b><br>'+d).addTo(LAY);
+  L.marker([lat,lon],{icon,title}).bindPopup(d,{maxWidth:300}).addTo(LAY);
   L.circleMarker([lat,lon],{radius:3,weight:1,color:'#fff',fillColor:'#111',fillOpacity:1,interactive:false}).addTo(LAY);
 }
 function drawMap(){
@@ -411,9 +434,18 @@ function drawMap(){
   if(CLOUD&&k!==LASTK){LASTK=k;CLOUD.redraw();}
   $('hrl').textContent=ST.times[k]?ST.times[k].slice(11,16)+' LT':'–';
   for(const o of ST.met)pin(o.lat,o.lon,'f',o.c,o.t,o.n,o.d);
-  for(const o of ST.obs)pin(o.lat,o.lon,'s',o.c,o.t,o.n,esc(o.d));
+  for(const o of ST.obs)pin(o.lat,o.lon,'s',o.c,o.t,o.n,o.d);
   for(const m of ST.model||[]){const x=m.hrs[k];if(!x)continue;
-    pin(m.pt.lat,m.pt.lon,'k',x.c,x.t,m.pt.n,esc('Gelände '+f0(m.terr*FT)+' ft, 0°-Grenze '+f0(m.fz*FT)+' ft. '+x.d));}
+    const tl=ST.times[k]?ST.times[k].slice(11,16)+' Uhr':'';
+    const lage=x.free?'<b>Kaum tiefe Wolken</b> (tiefe Bedeckung '+f0(x.low)+' %).'
+      :x.none?'Das Modell liefert hier keine Wolkenbasis.'
+      :x.mar<50?'<b>Gelände steckt in der Wolke.</b> Modell-Basis ca. '+f0(x.base*FT)+' ft MSL, also auf oder unter Gipfelhöhe.'
+      :'<b>Wolkenbasis ca. '+f0(x.base*FT)+' ft MSL</b>, das sind etwa <b>'+f0(x.mar)+' ft über dem Gelände</b>.'+(x.low<60?' Tiefe Bedeckung nur '+f0(x.low)+' %, eher aufgelockert.':'');
+    const fz=m.fz?.[k];
+    pin(m.pt.lat,m.pt.lon,'k',x.c,x.t,m.pt.n,pop(m.pt.n,'Kammpunkt · Gelände '+ftm(m.terr)+' · Vorhersage für '+tl,
+      [lage,fz!=null?'0°-Grenze: ca. '+f0(fz*FT)+' ft MSL'+(fz<m.terr+300?' (Vereisungsgefahr in der Wolke)':''):null,'<small>Basis = unterste Modellschicht mit mindestens 95 % Luftfeuchte. Modellwert, keine Messung.</small>'],
+      'DWD ICON-D2 über Open-Meteo',
+      [['Modellwerte für diesen Punkt (Open-Meteo)','https://api.open-meteo.com/v1/dwd-icon?latitude='+m.pt.lat+'&longitude='+m.pt.lon+'&hourly=cloud_cover_low,relative_humidity_2m,freezing_level_height&forecast_hours=13&timezone=Europe%2FBerlin'],['Zum Vergleich: Windy Cloud base','https://www.windy.com/-Cloud-base-cbase?cbase,'+m.pt.lat+','+m.pt.lon+',11']]));}
 }
 $('hr').addEventListener('input',drawMap);
 
