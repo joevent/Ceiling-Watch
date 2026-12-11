@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T04:30:38.181928+00:00",
+ "generated": "2026-12-11T04:45:25.961062+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -172,38 +172,34 @@
   },
   {
    "icaoId": "EDFH",
-   "receiptTime": "2026-12-11T03:25:27.958Z",
-   "obsTime": 1796959200,
-   "reportTime": "2026-12-11T03:20:00.000Z",
-   "temp": 3,
-   "dewp": 2,
-   "wdir": 320,
-   "wspd": 13,
+   "receiptTime": "2026-12-11T04:34:30.531Z",
+   "obsTime": 1796962800,
+   "reportTime": "2026-12-11T04:20:00.000Z",
+   "temp": 2,
+   "dewp": 1,
+   "wdir": 330,
+   "wspd": 9,
    "visib": "6+",
-   "altim": 1007,
-   "qcField": 0,
+   "altim": 1009,
+   "qcField": 1,
    "metarType": "METAR",
-   "rawOb": "METAR EDFH 110320Z 32013KT 290V350 9999 FEW006 BKN010 OVC028 03/02 Q1007",
+   "rawOb": "METAR EDFH 110420Z COR 33009KT 9999 SCT006 BKN009 02/01 Q1009",
    "lat": 49.946,
    "lon": 7.265,
    "elev": 494,
    "name": "Frankfurt/Hahn Arpt, RP, DE",
-   "cover": "OVC",
+   "cover": "BKN",
    "clouds": [
     {
-     "cover": "FEW",
+     "cover": "SCT",
      "base": 600
     },
     {
      "cover": "BKN",
-     "base": 1000
-    },
-    {
-     "cover": "OVC",
-     "base": 2800
+     "base": 900
     }
    ],
-   "fltCat": "MVFR"
+   "fltCat": "IFR"
   },
   {
    "icaoId": "EDDF",
@@ -305,12 +301,12 @@
  "taf": [
   {
    "icaoId": "EDDF",
-   "dbPopTime": "2026-12-10T23:25:24.107Z",
+   "dbPopTime": "2026-12-11T04:31:23.338Z",
    "bulletinTime": "2026-12-10T23:00:00.000Z",
-   "issueTime": "2026-12-10T23:00:00.000Z",
-   "validTimeFrom": 1796947200,
+   "issueTime": "2026-12-11T04:26:00.000Z",
+   "validTimeFrom": 1796961600,
    "validTimeTo": 1797055200,
-   "rawTAF": "TAF EDDF 102300Z 1100/1206 26010KT 9999 BKN030 PROB30 TEMPO 1100/1103 SHRA BKN014TCU TEMPO 1113/1115 32015G25KT SHRA BKN020CB PROB30 TEMPO 1118/1120 32015G25KT SHRA BKN020CB BECMG 1202/1205 25005KT",
+   "rawTAF": "TAF AMD EDDF 110426Z 1104/1206 30010KT 9999 BKN030 TEMPO 1104/1112 SCT025 TEMPO 1113/1115 32015G25KT SHRA BKN020CB PROB30 TEMPO 1118/1120 32015G25KT SHRA BKN020CB BECMG 1202/1205 25005KT",
    "mostRecent": 1,
    "remarks": "",
    "lat": 50.045,
@@ -320,12 +316,12 @@
    "name": "Frankfurt/Main Arpt",
    "fcsts": [
     {
-     "timeFrom": 1796947200,
+     "timeFrom": 1796961600,
      "timeTo": 1797040800,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
-     "wdir": 260,
+     "wdir": 300,
      "wspd": 10,
      "wgst": null,
      "wshearHgt": null,
@@ -347,11 +343,11 @@
      "temp": []
     },
     {
-     "timeFrom": 1796947200,
-     "timeTo": 1796958000,
+     "timeFrom": 1796961600,
+     "timeTo": 1796990400,
      "timeBec": null,
      "fcstChange": "TEMPO",
-     "probability": 30,
+     "probability": null,
      "wdir": null,
      "wspd": null,
      "wgst": null,
@@ -361,13 +357,13 @@
      "visib": "",
      "altim": null,
      "vertVis": null,
-     "wxString": "SHRA",
+     "wxString": null,
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "BKN",
-       "base": 1400,
-       "type": "TCU"
+       "cover": "SCT",
+       "base": 2500,
+       "type": null
       }
      ],
      "icgTurb": [],
