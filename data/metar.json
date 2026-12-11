@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T15:30:40.371500+00:00",
+ "generated": "2026-12-11T15:45:26.335750+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -827,12 +827,12 @@
   },
   {
    "icaoId": "EDDL",
-   "dbPopTime": "2026-12-11T11:25:25.019Z",
+   "dbPopTime": "2026-12-11T15:37:22.390Z",
    "bulletinTime": "2026-12-11T11:00:00.000Z",
-   "issueTime": "2026-12-11T11:00:00.000Z",
-   "validTimeFrom": 1796990400,
+   "issueTime": "2026-12-11T15:30:00.000Z",
+   "validTimeFrom": 1797001200,
    "validTimeTo": 1797098400,
-   "rawTAF": "TAF EDDL 111100Z 1112/1218 28012KT 9999 SCT030 TEMPO 1112/1118 28015G25KT SHRA BKN020TCU BECMG 1119/1122 26005KT TEMPO 1203/1211 BKN010 PROB30 TEMPO 1207/1212 4000 -DZ BR BKN005 BECMG 1209/1211 24010KT",
+   "rawTAF": "TAF AMD EDDL 111530Z 1115/1218 28010KT 9999 SCT030 TEMPO 1115/1118 SHRA BKN020TCU PROB40 TEMPO 1115/1116 28015G30KT 2000 TSGSRA BECMG 1119/1122 26005KT TEMPO 1203/1211 BKN010 PROB30 TEMPO 1207/1212 4000 -DZ BR BKN005 BECMG 1209/1211 24010KT",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.296,
@@ -842,13 +842,13 @@
    "name": "Düsseldorf Intl",
    "fcsts": [
     {
-     "timeFrom": 1796990400,
+     "timeFrom": 1797001200,
      "timeTo": 1797015600,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
      "wdir": 280,
-     "wspd": 12,
+     "wspd": 10,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
@@ -869,14 +869,14 @@
      "temp": []
     },
     {
-     "timeFrom": 1796990400,
+     "timeFrom": 1797001200,
      "timeTo": 1797012000,
      "timeBec": null,
      "fcstChange": "TEMPO",
      "probability": null,
-     "wdir": 280,
-     "wspd": 15,
-     "wgst": 25,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
@@ -892,6 +892,27 @@
        "type": "TCU"
       }
      ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797001200,
+     "timeTo": 1797004800,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": 40,
+     "wdir": 280,
+     "wspd": 15,
+     "wgst": 30,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 1.24,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "TSGS TSRA",
+     "notDecoded": null,
+     "clouds": [],
      "icgTurb": [],
      "temp": []
     },
