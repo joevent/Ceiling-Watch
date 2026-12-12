@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T08:30:37.247710+00:00",
+ "generated": "2026-12-12T08:45:31.309165+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -306,12 +306,12 @@
  "taf": [
   {
    "icaoId": "EDDF",
-   "dbPopTime": "2026-12-12T05:25:25.943Z",
+   "dbPopTime": "2026-12-12T08:34:23.985Z",
    "bulletinTime": "2026-12-12T05:00:00.000Z",
-   "issueTime": "2026-12-12T05:00:00.000Z",
-   "validTimeFrom": 1797055200,
+   "issueTime": "2026-12-12T08:25:00.000Z",
+   "validTimeFrom": 1797062400,
    "validTimeTo": 1797163200,
-   "rawTAF": "TAF EDDF 120500Z 1206/1312 20003KT 9999 BKN030 TEMPO 1206/1212 SCT025 BECMG 1208/1212 23008KT TEMPO 1217/1224 SCT025 TEMPO 1303/1310 RA BKN009 PROB30 TEMPO 1309/1312 22015G25KT",
+   "rawTAF": "TAF AMD EDDF 120825Z 1208/1312 21006KT 9999 SCT020 BKN030 PROB30 TEMPO 1208/1212 SHRA SCT014 BKN025TCU TEMPO 1217/1224 SCT025 BECMG 1302/1305 21011KT TEMPO 1303/1309 RA BKN008 PROB30 TEMPO 1309/1312 22015G25KT 4000 -DZRA BKN008",
    "mostRecent": 1,
    "remarks": "",
    "lat": 50.045,
@@ -321,13 +321,13 @@
    "name": "Frankfurt/Main Arpt",
    "fcsts": [
     {
-     "timeFrom": 1797055200,
-     "timeTo": 1797062400,
+     "timeFrom": 1797062400,
+     "timeTo": 1797127200,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
-     "wdir": 200,
-     "wspd": 3,
+     "wdir": 210,
+     "wspd": 6,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
@@ -339,6 +339,11 @@
      "notDecoded": null,
      "clouds": [
       {
+       "cover": "SCT",
+       "base": 2000,
+       "type": null
+      },
+      {
        "cover": "BKN",
        "base": 3000,
        "type": null
@@ -348,11 +353,11 @@
      "temp": []
     },
     {
-     "timeFrom": 1797055200,
+     "timeFrom": 1797062400,
      "timeTo": 1797076800,
      "timeBec": null,
      "fcstChange": "TEMPO",
-     "probability": null,
+     "probability": 30,
      "wdir": null,
      "wspd": null,
      "wgst": null,
@@ -362,40 +367,18 @@
      "visib": "",
      "altim": null,
      "vertVis": null,
-     "wxString": null,
+     "wxString": "SHRA",
      "notDecoded": null,
      "clouds": [
       {
        "cover": "SCT",
-       "base": 2500,
+       "base": 1400,
        "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797062400,
-     "timeTo": 1797163200,
-     "timeBec": 1797076800,
-     "fcstChange": "BECMG",
-     "probability": null,
-     "wdir": 230,
-     "wspd": 8,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
+      },
       {
        "cover": "BKN",
-       "base": 3000,
-       "type": null
+       "base": 2500,
+       "type": "TCU"
       }
      ],
      "icgTurb": [],
@@ -429,8 +412,40 @@
      "temp": []
     },
     {
+     "timeFrom": 1797127200,
+     "timeTo": 1797163200,
+     "timeBec": 1797138000,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 210,
+     "wspd": 11,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 2000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 3000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
      "timeFrom": 1797130800,
-     "timeTo": 1797156000,
+     "timeTo": 1797152400,
      "timeBec": null,
      "fcstChange": "TEMPO",
      "probability": null,
@@ -448,7 +463,7 @@
      "clouds": [
       {
        "cover": "BKN",
-       "base": 900,
+       "base": 800,
        "type": null
       }
      ],
@@ -467,12 +482,18 @@
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": "",
+     "visib": 2.49,
      "altim": null,
      "vertVis": null,
-     "wxString": null,
+     "wxString": "-DZ -RA",
      "notDecoded": null,
-     "clouds": [],
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 800,
+       "type": null
+      }
+     ],
      "icgTurb": [],
      "temp": []
     }
