@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T19:30:39.837032+00:00",
+ "generated": "2026-12-13T19:45:34.130654+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -891,12 +891,12 @@
   },
   {
    "icaoId": "EDFH",
-   "dbPopTime": "2026-12-13T17:25:29.237Z",
+   "dbPopTime": "2026-12-13T19:40:22.256Z",
    "bulletinTime": "2026-12-13T17:00:00.000Z",
-   "issueTime": "2026-12-13T17:00:00.000Z",
-   "validTimeFrom": 1797184800,
+   "issueTime": "2026-12-13T19:32:00.000Z",
+   "validTimeFrom": 1797188400,
    "validTimeTo": 1797271200,
-   "rawTAF": "TAF EDFH 131700Z 1318/1418 28010KT 9999 BKN010 PROB30 TEMPO 1318/1320 SCT010 BECMG 1320/1323 BKN005 PROB30 TEMPO 1321/1406 2500 -DZ BR OVC002 TEMPO 1406/1418 1500 DZRA OVC002",
+   "rawTAF": "TAF AMD EDFH 131932Z 1319/1418 28010KT 9999 SCT010 BKN045 PROB30 TEMPO 1319/1321 BKN010 BECMG 1321/1324 BKN005 PROB30 TEMPO 1321/1406 2500 -DZ BR OVC002 TEMPO 1406/1418 1500 DZRA OVC002",
    "mostRecent": 1,
    "remarks": "",
    "lat": 49.946,
@@ -906,8 +906,8 @@
    "name": "Frankfurt/Hahn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1797184800,
-     "timeTo": 1797192000,
+     "timeFrom": 1797188400,
+     "timeTo": 1797195600,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
@@ -924,8 +924,13 @@
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "BKN",
+       "cover": "SCT",
        "base": 1000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 4500,
        "type": null
       }
      ],
@@ -933,8 +938,8 @@
      "temp": []
     },
     {
-     "timeFrom": 1797184800,
-     "timeTo": 1797192000,
+     "timeFrom": 1797188400,
+     "timeTo": 1797195600,
      "timeBec": null,
      "fcstChange": "TEMPO",
      "probability": 30,
@@ -951,7 +956,7 @@
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "SCT",
+       "cover": "BKN",
        "base": 1000,
        "type": null
       }
@@ -960,9 +965,9 @@
      "temp": []
     },
     {
-     "timeFrom": 1797192000,
+     "timeFrom": 1797195600,
      "timeTo": 1797271200,
-     "timeBec": 1797202800,
+     "timeBec": 1797206400,
      "fcstChange": "BECMG",
      "probability": null,
      "wdir": 280,
