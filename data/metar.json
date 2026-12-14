@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T10:00:51.440929+00:00",
+ "generated": "2026-12-14T10:15:27.329732+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -301,18 +301,18 @@
   },
   {
    "icaoId": "ETSB",
-   "receiptTime": "2026-12-14T09:32:46.427Z",
-   "obsTime": 1797240600,
-   "reportTime": "2026-12-14T09:30:00.000Z",
+   "receiptTime": "2026-12-14T10:06:29.595Z",
+   "obsTime": 1797242640,
+   "reportTime": "2026-12-14T10:04:00.000Z",
    "temp": 5,
    "dewp": 4,
    "wdir": 240,
-   "wspd": 9,
-   "visib": 4.35,
+   "wspd": 8,
+   "visib": 4.97,
    "altim": 1022,
    "qcField": 0,
    "metarType": "SPECI",
-   "rawOb": "SPECI ETSB 140930Z 24009KT 7000 SCT003 BKN006 BKN013 05/04 Q1022 YLO YLO TEMPO AMB",
+   "rawOb": "SPECI ETSB 141004Z 24008KT 8000 FEW002 BKN004 BKN013 05/04 Q1022 YLO YLO TEMPO AMB",
    "lat": 50.175,
    "lon": 7.06,
    "elev": 477,
@@ -320,19 +320,19 @@
    "cover": "BKN",
    "clouds": [
     {
-     "cover": "SCT",
-     "base": 300
+     "cover": "FEW",
+     "base": 200
     },
     {
      "cover": "BKN",
-     "base": 600
+     "base": 400
     },
     {
      "cover": "BKN",
      "base": 1300
     }
    ],
-   "fltCat": "IFR"
+   "fltCat": "LIFR"
   }
  ],
  "taf": [
@@ -1678,6 +1678,88 @@
    ]
   },
   {
+   "icaoId": "ETNN",
+   "dbPopTime": "2026-12-14T08:36:29.085Z",
+   "bulletinTime": "2026-12-14T08:00:00.000Z",
+   "issueTime": "2026-12-14T08:07:00.000Z",
+   "validTimeFrom": 1797238800,
+   "validTimeTo": 1797271200,
+   "rawTAF": "TAF ETNN 140807Z 1409/1418 24008KT 9999 NSW FEW040 BKN060 TEMPO 1413/1418 24008KT 5000 RA SCT010 BKN015",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.829,
+   "lon": 6.66,
+   "elev": 108,
+   "prior": 5,
+   "name": "Noervenich ",
+   "fcsts": [
+    {
+     "timeFrom": 1797238800,
+     "timeTo": 1797271200,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 240,
+     "wspd": 8,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 4000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 6000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797253200,
+     "timeTo": 1797271200,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": 240,
+     "wspd": 8,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 3.11,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "RA",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 1000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 1500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETSB",
    "dbPopTime": "2026-12-14T08:36:29.114Z",
    "bulletinTime": "2026-12-14T08:00:00.000Z",
@@ -1783,88 +1865,6 @@
       {
        "cover": "OVC",
        "base": 300,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETNN",
-   "dbPopTime": "2026-12-14T08:36:29.085Z",
-   "bulletinTime": "2026-12-14T08:00:00.000Z",
-   "issueTime": "2026-12-14T08:07:00.000Z",
-   "validTimeFrom": 1797238800,
-   "validTimeTo": 1797271200,
-   "rawTAF": "TAF ETNN 140807Z 1409/1418 24008KT 9999 NSW FEW040 BKN060 TEMPO 1413/1418 24008KT 5000 RA SCT010 BKN015",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.829,
-   "lon": 6.66,
-   "elev": 108,
-   "prior": 5,
-   "name": "Noervenich ",
-   "fcsts": [
-    {
-     "timeFrom": 1797238800,
-     "timeTo": 1797271200,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 240,
-     "wspd": 8,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 4000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 6000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797253200,
-     "timeTo": 1797271200,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": null,
-     "wdir": 240,
-     "wspd": 8,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 3.11,
-     "altim": null,
-     "vertVis": null,
-     "wxString": "RA",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 1000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 1500,
        "type": null
       }
      ],
