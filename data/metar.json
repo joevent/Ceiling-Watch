@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T12:00:40.077255+00:00",
+ "generated": "2026-12-15T12:15:20.117918+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -34,7 +34,7 @@
   },
   {
    "icaoId": "EDLP",
-   "receiptTime": "2026-12-15T11:55:30.688Z",
+   "receiptTime": "2026-12-15T12:07:25.707Z",
    "obsTime": 1797335400,
    "reportTime": "2026-12-15T12:00:00.000Z",
    "temp": 10,
@@ -43,9 +43,9 @@
    "wspd": 10,
    "visib": "6+",
    "altim": 1025,
-   "qcField": 0,
+   "qcField": 1,
    "metarType": "METAR",
-   "rawOb": "METAR EDLP 151150Z 25010KT 9999 OVC007 10/09 Q1025",
+   "rawOb": "METAR EDLP 151150Z COR 25010KT 9999 OVC007 10/09 Q1025",
    "lat": 51.614,
    "lon": 8.616,
    "elev": 211,
@@ -1240,78 +1240,6 @@
    ]
   },
   {
-   "icaoId": "ETHF",
-   "dbPopTime": "2026-12-15T11:36:17.520Z",
-   "bulletinTime": "2026-12-15T11:00:00.000Z",
-   "issueTime": "2026-12-15T11:20:00.000Z",
-   "validTimeFrom": 1797336000,
-   "validTimeTo": 1797368400,
-   "rawTAF": "TAF ETHF 151120Z 1512/1521 20007KT 9999 NSW BKN015 TEMPO 1512/1521 21010KT 9999 NSW BKN012",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.114,
-   "lon": 9.286,
-   "elev": 171,
-   "prior": 5,
-   "name": "Fritzlar Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797336000,
-     "timeTo": 1797368400,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 200,
-     "wspd": 7,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 1500,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797336000,
-     "timeTo": 1797368400,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": null,
-     "wdir": 210,
-     "wspd": 10,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 1200,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
    "icaoId": "ETNN",
    "dbPopTime": "2026-12-15T11:36:15.822Z",
    "bulletinTime": "2026-12-15T11:00:00.000Z",
@@ -1447,6 +1375,78 @@
       {
        "cover": "BKN",
        "base": 500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "ETHF",
+   "dbPopTime": "2026-12-15T11:36:17.520Z",
+   "bulletinTime": "2026-12-15T11:00:00.000Z",
+   "issueTime": "2026-12-15T11:20:00.000Z",
+   "validTimeFrom": 1797336000,
+   "validTimeTo": 1797368400,
+   "rawTAF": "TAF ETHF 151120Z 1512/1521 20007KT 9999 NSW BKN015 TEMPO 1512/1521 21010KT 9999 NSW BKN012",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.114,
+   "lon": 9.286,
+   "elev": 171,
+   "prior": 5,
+   "name": "Fritzlar Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797336000,
+     "timeTo": 1797368400,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 200,
+     "wspd": 7,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797336000,
+     "timeTo": 1797368400,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": 210,
+     "wspd": 10,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1200,
        "type": null
       }
      ],
