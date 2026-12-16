@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T09:30:26.960853+00:00",
+ "generated": "2026-12-16T09:45:20.348648+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -1039,6 +1039,51 @@
    ]
   },
   {
+   "icaoId": "ETNN",
+   "dbPopTime": "2026-12-16T08:36:24.278Z",
+   "bulletinTime": "2026-12-16T08:00:00.000Z",
+   "issueTime": "2026-12-16T08:10:00.000Z",
+   "validTimeFrom": 1797411600,
+   "validTimeTo": 1797444000,
+   "rawTAF": "TAF ETNN 160810Z 1609/1618 18008KT 9999 NSW SCT050",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.829,
+   "lon": 6.66,
+   "elev": 108,
+   "prior": 5,
+   "name": "Noervenich ",
+   "fcsts": [
+    {
+     "timeFrom": 1797411600,
+     "timeTo": 1797444000,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 180,
+     "wspd": 8,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 5000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETSB",
    "dbPopTime": "2026-12-16T09:21:11.830Z",
    "bulletinTime": "2026-12-16T08:00:00.000Z",
@@ -1144,51 +1189,6 @@
       {
        "cover": "SCT",
        "base": 1200,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETNN",
-   "dbPopTime": "2026-12-16T08:36:24.278Z",
-   "bulletinTime": "2026-12-16T08:00:00.000Z",
-   "issueTime": "2026-12-16T08:10:00.000Z",
-   "validTimeFrom": 1797411600,
-   "validTimeTo": 1797444000,
-   "rawTAF": "TAF ETNN 160810Z 1609/1618 18008KT 9999 NSW SCT050",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.829,
-   "lon": 6.66,
-   "elev": 108,
-   "prior": 5,
-   "name": "Noervenich ",
-   "fcsts": [
-    {
-     "timeFrom": 1797411600,
-     "timeTo": 1797444000,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 180,
-     "wspd": 8,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 5000,
        "type": null
       }
      ],
