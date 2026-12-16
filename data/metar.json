@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T20:00:31.282887+00:00",
+ "generated": "2026-12-16T20:15:20.281059+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -47,7 +47,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-16T19:55:40.416Z",
+   "receiptTime": "2026-12-16T20:06:17.100Z",
    "obsTime": 1797450600,
    "reportTime": "2026-12-16T20:00:00.000Z",
    "temp": 3,
@@ -684,12 +684,12 @@
   },
   {
    "icaoId": "EDFH",
-   "dbPopTime": "2026-12-16T18:13:26.608Z",
+   "dbPopTime": "2026-12-16T20:01:23.146Z",
    "bulletinTime": "2026-12-16T17:00:00.000Z",
-   "issueTime": "2026-12-16T18:04:00.000Z",
-   "validTimeFrom": 1797444000,
+   "issueTime": "2026-12-16T19:56:00.000Z",
+   "validTimeFrom": 1797447600,
    "validTimeTo": 1797530400,
-   "rawTAF": "TAF AMD EDFH 161804Z 1618/1718 19006KT 9999 BKN006 TEMPO 1618/1622 BKN010 TEMPO 1708/1718 BKN010",
+   "rawTAF": "TAF AMD EDFH 161956Z 1619/1718 19006KT 9999 FEW006 TEMPO 1619/1622 BKN006 TEMPO 1705/1710 BKN008 BECMG 1710/1712 BKN012",
    "mostRecent": 1,
    "remarks": "",
    "lat": 49.946,
@@ -699,8 +699,8 @@
    "name": "Frankfurt/Hahn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1797444000,
-     "timeTo": 1797530400,
+     "timeFrom": 1797447600,
+     "timeTo": 1797501600,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
@@ -717,7 +717,7 @@
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "BKN",
+       "cover": "FEW",
        "base": 600,
        "type": null
       }
@@ -726,7 +726,7 @@
      "temp": []
     },
     {
-     "timeFrom": 1797444000,
+     "timeFrom": 1797447600,
      "timeTo": 1797458400,
      "timeBec": null,
      "fcstChange": "TEMPO",
@@ -745,7 +745,7 @@
      "clouds": [
       {
        "cover": "BKN",
-       "base": 1000,
+       "base": 600,
        "type": null
       }
      ],
@@ -753,8 +753,8 @@
      "temp": []
     },
     {
-     "timeFrom": 1797494400,
-     "timeTo": 1797530400,
+     "timeFrom": 1797483600,
+     "timeTo": 1797501600,
      "timeBec": null,
      "fcstChange": "TEMPO",
      "probability": null,
@@ -772,7 +772,34 @@
      "clouds": [
       {
        "cover": "BKN",
-       "base": 1000,
+       "base": 800,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797501600,
+     "timeTo": 1797530400,
+     "timeBec": 1797508800,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 190,
+     "wspd": 6,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1200,
        "type": null
       }
      ],
