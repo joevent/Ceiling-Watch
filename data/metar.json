@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:00:42.825055+00:00",
+ "generated": "2026-12-16T18:15:40.095264+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -675,12 +675,12 @@
   },
   {
    "icaoId": "EDFH",
-   "dbPopTime": "2026-12-16T17:25:30.490Z",
+   "dbPopTime": "2026-12-16T18:13:26.608Z",
    "bulletinTime": "2026-12-16T17:00:00.000Z",
-   "issueTime": "2026-12-16T17:00:00.000Z",
+   "issueTime": "2026-12-16T18:04:00.000Z",
    "validTimeFrom": 1797444000,
    "validTimeTo": 1797530400,
-   "rawTAF": "TAF EDFH 161700Z 1618/1718 19006KT CAVOK",
+   "rawTAF": "TAF AMD EDFH 161804Z 1618/1718 19006KT 9999 BKN006 TEMPO 1618/1622 BKN010 TEMPO 1708/1718 BKN010",
    "mostRecent": 1,
    "remarks": "",
    "lat": 49.946,
@@ -704,12 +704,66 @@
      "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": "NSW",
+     "wxString": null,
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "NSC",
-       "base": null,
+       "cover": "BKN",
+       "base": 600,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797444000,
+     "timeTo": 1797458400,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797494400,
+     "timeTo": 1797530400,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1000,
        "type": null
       }
      ],
