@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-16T19:53:39.587369+00:00",
+ "generated": "2026-12-16T20:00:31.282887+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
-   "receiptTime": "2026-12-16T19:25:38.049Z",
-   "obsTime": 1797448800,
-   "reportTime": "2026-12-16T19:20:00.000Z",
+   "receiptTime": "2026-12-16T19:55:40.562Z",
+   "obsTime": 1797450600,
+   "reportTime": "2026-12-16T20:00:00.000Z",
    "temp": 8,
    "dewp": 4,
    "wdir": 170,
@@ -14,7 +14,7 @@
    "altim": 1015,
    "qcField": 0,
    "metarType": "METAR",
-   "rawOb": "METAR EDLW 161920Z 17014KT CAVOK 08/04 Q1015",
+   "rawOb": "METAR EDLW 161950Z 17014KT CAVOK 08/04 Q1015",
    "lat": 51.518,
    "lon": 7.612,
    "elev": 122,
@@ -25,18 +25,18 @@
   },
   {
    "icaoId": "EDLP",
-   "receiptTime": "2026-12-16T19:37:22.731Z",
-   "obsTime": 1797448800,
-   "reportTime": "2026-12-16T19:20:00.000Z",
+   "receiptTime": "2026-12-16T19:55:40.523Z",
+   "obsTime": 1797450600,
+   "reportTime": "2026-12-16T20:00:00.000Z",
    "temp": 8,
    "dewp": 2,
    "wdir": 170,
-   "wspd": 11,
+   "wspd": 10,
    "visib": "6+",
    "altim": 1016,
-   "qcField": 1,
+   "qcField": 0,
    "metarType": "METAR",
-   "rawOb": "METAR EDLP 161920Z COR 17011KT CAVOK 08/02 Q1016",
+   "rawOb": "METAR EDLP 161950Z 17010KT CAVOK 08/02 Q1016",
    "lat": 51.614,
    "lon": 8.616,
    "elev": 211,
@@ -47,25 +47,30 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-16T19:26:18.192Z",
-   "obsTime": 1797448800,
-   "reportTime": "2026-12-16T19:20:00.000Z",
+   "receiptTime": "2026-12-16T19:55:40.416Z",
+   "obsTime": 1797450600,
+   "reportTime": "2026-12-16T20:00:00.000Z",
    "temp": 3,
    "dewp": 3,
    "wdir": 190,
    "wspd": 9,
-   "visib": 1.43,
+   "visib": 1.62,
    "altim": 1017,
    "qcField": 2,
    "metarType": "METAR",
-   "rawOb": "METAR EDGS 161920Z AUTO 19009KT 2300 // SCT000/// 03/03 Q1017",
+   "rawOb": "METAR EDGS 161950Z AUTO 19009KT 2600 // BKN001/// 03/03 Q1017",
    "lat": 50.708,
    "lon": 8.083,
    "elev": 595,
    "name": "Siegerland Arpt, NT, DE",
-   "cover": "SCT",
-   "clouds": [],
-   "fltCat": "IFR"
+   "cover": "BKN",
+   "clouds": [
+    {
+     "cover": "BKN",
+     "base": 100
+    }
+   ],
+   "fltCat": "LIFR"
   },
   {
    "icaoId": "EDDK",
@@ -135,18 +140,18 @@
   },
   {
    "icaoId": "EDFH",
-   "receiptTime": "2026-12-16T19:25:38.950Z",
-   "obsTime": 1797448800,
-   "reportTime": "2026-12-16T19:20:00.000Z",
+   "receiptTime": "2026-12-16T19:55:29.702Z",
+   "obsTime": 1797450600,
+   "reportTime": "2026-12-16T20:00:00.000Z",
    "temp": 3,
    "dewp": 3,
-   "wdir": 190,
-   "wspd": 3,
+   "wdir": 200,
+   "wspd": 4,
    "visib": "6+",
    "altim": 1019,
    "qcField": 0,
    "metarType": "METAR",
-   "rawOb": "METAR EDFH 161920Z 19003KT 9999 FEW007 03/03 Q1019",
+   "rawOb": "METAR EDFH 161950Z 20004KT 170V230 9999 FEW008 03/03 Q1019",
    "lat": 49.946,
    "lon": 7.265,
    "elev": 494,
@@ -155,7 +160,7 @@
    "clouds": [
     {
      "cover": "FEW",
-     "base": 700
+     "base": 800
     }
    ],
    "fltCat": "VFR"
