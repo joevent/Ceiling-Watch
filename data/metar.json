@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T04:00:32.293097+00:00",
+ "generated": "2026-12-17T04:15:20.757489+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -52,7 +52,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-17T03:55:30.018Z",
+   "receiptTime": "2026-12-17T04:06:15.075Z",
    "obsTime": 1797479400,
    "reportTime": "2026-12-17T04:00:00.000Z",
    "temp": 3,
@@ -262,22 +262,30 @@
   },
   {
    "icaoId": "ETSB",
-   "receiptTime": "2026-12-17T03:28:07.764Z",
-   "obsTime": 1797477600,
-   "reportTime": "2026-12-17T03:20:00.000Z",
-   "temp": 3,
+   "receiptTime": "2026-12-17T04:05:39.052Z",
+   "obsTime": 1797480180,
+   "reportTime": "2026-12-17T04:03:00.000Z",
+   "temp": 4,
    "dewp": 3,
-   "wdir": 240,
-   "wspd": 9,
-   "visib": 4.97,
+   "wdir": 250,
+   "wspd": 8,
+   "visib": "6+",
    "altim": 1014,
-   "qcField": 2,
-   "metarType": "METAR",
-   "rawOb": "METAR ETSB 170320Z AUTO 24009KT 8000 // ////// 03/03 Q1014 ///",
+   "qcField": 0,
+   "metarType": "SPECI",
+   "rawOb": "SPECI ETSB 170403Z 25008KT 9999 BKN020 04/03 Q1014 WHT",
    "lat": 50.175,
    "lon": 7.06,
    "elev": 477,
-   "name": "Buechel Arpt, RP, DE"
+   "name": "Buechel Arpt, RP, DE",
+   "cover": "BKN",
+   "clouds": [
+    {
+     "cover": "BKN",
+     "base": 2000
+    }
+   ],
+   "fltCat": "MVFR"
   }
  ],
  "taf": [
