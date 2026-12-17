@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T10:30:26.970830+00:00",
+ "generated": "2026-12-17T10:45:23.894477+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -30,7 +30,7 @@
   },
   {
    "icaoId": "EDLP",
-   "receiptTime": "2026-12-17T10:25:31.860Z",
+   "receiptTime": "2026-12-17T10:31:24.476Z",
    "obsTime": 1797502800,
    "reportTime": "2026-12-17T10:20:00.000Z",
    "temp": 9,
@@ -39,9 +39,9 @@
    "wspd": 14,
    "visib": "6+",
    "altim": 1012,
-   "qcField": 0,
+   "qcField": 1,
    "metarType": "METAR",
-   "rawOb": "METAR EDLP 171020Z 22014KT 9999 OVC020 09/05 Q1012",
+   "rawOb": "METAR EDLP 171020Z COR 22014KT 9999 OVC020 09/05 Q1012",
    "lat": 51.614,
    "lon": 8.616,
    "elev": 211,
@@ -299,19 +299,19 @@
   },
   {
    "icaoId": "ETSB",
-   "receiptTime": "2026-12-17T10:28:06.312Z",
-   "obsTime": 1797502800,
-   "reportTime": "2026-12-17T10:20:00.000Z",
+   "receiptTime": "2026-12-17T10:34:57.890Z",
+   "obsTime": 1797503580,
+   "reportTime": "2026-12-17T10:33:00.000Z",
    "temp": 6,
    "dewp": 5,
    "wdir": 220,
-   "wspd": 9,
+   "wspd": 8,
    "visib": 2.49,
    "altim": 1014,
    "qcField": 0,
    "wxString": "-DZ",
-   "metarType": "METAR",
-   "rawOb": "METAR ETSB 171020Z 22009KT 4000 -DZ BKN004 06/05 Q1014 YLO YLO TEMPO GRN",
+   "metarType": "SPECI",
+   "rawOb": "SPECI ETSB 171033Z 22008KT 4000 -DZ BKN003 06/05 Q1014 YLO YLO TEMPO GRN",
    "lat": 50.175,
    "lon": 7.06,
    "elev": 477,
@@ -320,7 +320,7 @@
    "clouds": [
     {
      "cover": "BKN",
-     "base": 400
+     "base": 300
     }
    ],
    "fltCat": "LIFR"
