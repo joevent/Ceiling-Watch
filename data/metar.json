@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T17:30:36.470202+00:00",
+ "generated": "2026-12-17T17:45:23.388321+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -761,12 +761,12 @@
   },
   {
    "icaoId": "EDGS",
-   "dbPopTime": "2026-12-17T14:25:26.382Z",
-   "bulletinTime": "2026-12-17T14:00:00.000Z",
-   "issueTime": "2026-12-17T14:00:00.000Z",
-   "validTimeFrom": 1797519600,
-   "validTimeTo": 1797552000,
-   "rawTAF": "TAF EDGS 171400Z 1715/1724 23009KT 2000 BR OVC002 TEMPO 1715/1721 0800 FG OVC000 PROB30 TEMPO 1715/1720 0300 FG BECMG 1717/1720 17009KT PROB30 TEMPO 1721/1724 3000 -RADZ",
+   "dbPopTime": "2026-12-17T17:31:24.078Z",
+   "bulletinTime": "2026-12-17T17:00:00.000Z",
+   "issueTime": "2026-12-17T17:26:00.000Z",
+   "validTimeFrom": 1797530400,
+   "validTimeTo": 1797562800,
+   "rawTAF": "TAF EDGS 171726Z 1718/1803 17009KT 0300 FG VV001 TEMPO 1718/1724 1200 BR BKN003 BECMG 1800/1803 3000 BR BKN005",
    "mostRecent": 1,
    "remarks": "",
    "lat": 50.708,
@@ -776,52 +776,25 @@
    "name": "Siegerland Arpt",
    "fcsts": [
     {
-     "timeFrom": 1797519600,
-     "timeTo": 1797526800,
+     "timeFrom": 1797530400,
+     "timeTo": 1797552000,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
-     "wdir": 230,
+     "wdir": 170,
      "wspd": 9,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": 1.24,
+     "visib": 0.19,
      "altim": null,
-     "vertVis": null,
-     "wxString": "BR",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "OVC",
-       "base": 200,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797519600,
-     "timeTo": 1797541200,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": null,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 0.5,
-     "altim": null,
-     "vertVis": null,
+     "vertVis": 100,
      "wxString": "FG",
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "OVC",
+       "cover": "OVX",
        "base": null,
        "type": null
       }
@@ -830,30 +803,36 @@
      "temp": []
     },
     {
-     "timeFrom": 1797519600,
-     "timeTo": 1797537600,
+     "timeFrom": 1797530400,
+     "timeTo": 1797552000,
      "timeBec": null,
      "fcstChange": "TEMPO",
-     "probability": 30,
+     "probability": null,
      "wdir": null,
      "wspd": null,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": 0.19,
+     "visib": 0.75,
      "altim": null,
      "vertVis": null,
-     "wxString": "FG",
+     "wxString": "BR",
      "notDecoded": null,
-     "clouds": [],
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 300,
+       "type": null
+      }
+     ],
      "icgTurb": [],
      "temp": []
     },
     {
-     "timeFrom": 1797526800,
-     "timeTo": 1797552000,
-     "timeBec": 1797537600,
+     "timeFrom": 1797552000,
+     "timeTo": 1797562800,
+     "timeBec": 1797562800,
      "fcstChange": "BECMG",
      "probability": null,
      "wdir": 170,
@@ -862,39 +841,18 @@
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": 1.24,
+     "visib": 1.86,
      "altim": null,
-     "vertVis": null,
+     "vertVis": 100,
      "wxString": "BR",
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "OVC",
-       "base": 200,
+       "cover": "BKN",
+       "base": 500,
        "type": null
       }
      ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797541200,
-     "timeTo": 1797552000,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": 30,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 1.86,
-     "altim": null,
-     "vertVis": null,
-     "wxString": "-RA -DZ",
-     "notDecoded": null,
-     "clouds": [],
      "icgTurb": [],
      "temp": []
     }
