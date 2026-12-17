@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T23:02:10.483216+00:00",
+ "generated": "2026-12-17T23:15:34.312005+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -56,7 +56,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-17T22:55:30.676Z",
+   "receiptTime": "2026-12-17T23:06:27.150Z",
    "obsTime": 1797547800,
    "reportTime": "2026-12-17T23:00:00.000Z",
    "temp": 6,
@@ -290,6 +290,78 @@
   }
  ],
  "taf": [
+  {
+   "icaoId": "EDDF",
+   "dbPopTime": "2026-12-17T19:16:27.649Z",
+   "bulletinTime": "2026-12-17T17:00:00.000Z",
+   "issueTime": "2026-12-17T19:10:00.000Z",
+   "validTimeFrom": 1797534000,
+   "validTimeTo": 1797638400,
+   "rawTAF": "TAF AMD EDDF 171910Z 1719/1824 07004KT 9999 SCT040 PROB30 TEMPO 1719/1806 BKN035",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.045,
+   "lon": 8.598,
+   "elev": 113,
+   "prior": 1,
+   "name": "Frankfurt/Main Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797534000,
+     "timeTo": 1797638400,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 70,
+     "wspd": 4,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 4000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797534000,
+     "timeTo": 1797573600,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": 30,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 3500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
   {
    "icaoId": "EDDG",
    "dbPopTime": "2026-12-17T17:25:26.400Z",
@@ -1145,78 +1217,6 @@
       {
        "cover": "BKN",
        "base": 12000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDDF",
-   "dbPopTime": "2026-12-17T19:16:27.649Z",
-   "bulletinTime": "2026-12-17T17:00:00.000Z",
-   "issueTime": "2026-12-17T19:10:00.000Z",
-   "validTimeFrom": 1797534000,
-   "validTimeTo": 1797638400,
-   "rawTAF": "TAF AMD EDDF 171910Z 1719/1824 07004KT 9999 SCT040 PROB30 TEMPO 1719/1806 BKN035",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.045,
-   "lon": 8.598,
-   "elev": 113,
-   "prior": 1,
-   "name": "Frankfurt/Main Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797534000,
-     "timeTo": 1797638400,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 70,
-     "wspd": 4,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 4000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797534000,
-     "timeTo": 1797573600,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": 30,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 3500,
        "type": null
       }
      ],
