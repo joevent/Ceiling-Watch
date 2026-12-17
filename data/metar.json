@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T00:00:40.771847+00:00",
+ "generated": "2026-12-17T00:15:19.904928+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -47,7 +47,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-16T23:56:36.117Z",
+   "receiptTime": "2026-12-17T00:06:13.272Z",
    "obsTime": 1797465000,
    "reportTime": "2026-12-17T00:00:00.000Z",
    "temp": 3,
@@ -74,7 +74,7 @@
   },
   {
    "icaoId": "EDDK",
-   "receiptTime": "2026-12-16T23:54:29.248Z",
+   "receiptTime": "2026-12-17T00:04:05.053Z",
    "obsTime": 1797465000,
    "reportTime": "2026-12-17T00:00:00.000Z",
    "temp": 6,
@@ -83,9 +83,9 @@
    "wspd": 3,
    "visib": "6+",
    "altim": 1015,
-   "qcField": 18,
+   "qcField": 2,
    "metarType": "METAR",
-   "rawOb": "METAR EDDK 162350Z AUTO 09003KT 050V190 CAVOK 06/03 Q1015 NOSIG",
+   "rawOb": "METAR EDDK 162350Z AUTO 09003KT 050V190 CAVOK 06/03 Q1015 BECMG 15007KT",
    "lat": 50.865,
    "lon": 7.157,
    "elev": 92,
@@ -693,12 +693,12 @@
   },
   {
    "icaoId": "EDFH",
-   "dbPopTime": "2026-12-16T23:25:33.410Z",
+   "dbPopTime": "2026-12-17T00:13:36.730Z",
    "bulletinTime": "2026-12-16T23:00:00.000Z",
-   "issueTime": "2026-12-16T23:00:00.000Z",
+   "issueTime": "2026-12-17T00:09:00.000Z",
    "validTimeFrom": 1797465600,
    "validTimeTo": 1797552000,
-   "rawTAF": "TAF EDFH 162300Z 1700/1724 18008KT 0800 FG SCT002 TEMPO 1700/1708 0200 FG BKN001 TEMPO 1708/1718 BKN008",
+   "rawTAF": "TAF AMD EDFH 170009Z 1700/1724 18008KT CAVOK TEMPO 1700/1708 0200 FG BKN001 TEMPO 1708/1718 BKN008",
    "mostRecent": 1,
    "remarks": "",
    "lat": 49.946,
@@ -719,15 +719,15 @@
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": 0.5,
+     "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": "FG",
+     "wxString": "NSW",
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "SCT",
-       "base": 200,
+       "cover": "NSC",
+       "base": null,
        "type": null
       }
      ],
