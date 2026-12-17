@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T15:30:32.386086+00:00",
+ "generated": "2026-12-17T15:45:35.258322+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -1323,6 +1323,56 @@
    ]
   },
   {
+   "icaoId": "ETHF",
+   "dbPopTime": "2026-12-17T13:06:33.564Z",
+   "bulletinTime": "2026-12-17T11:00:00.000Z",
+   "issueTime": "2026-12-17T13:01:00.000Z",
+   "validTimeFrom": 1797508800,
+   "validTimeTo": 1797541200,
+   "rawTAF": "TAF AMD ETHF 171301Z 1712/1721 20007KT 9999 NSW BKN020 BKN050",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.114,
+   "lon": 9.286,
+   "elev": 171,
+   "prior": 5,
+   "name": "Fritzlar Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797508800,
+     "timeTo": 1797541200,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 200,
+     "wspd": 7,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 2000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 5000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETNN",
    "dbPopTime": "2026-12-17T14:36:19.143Z",
    "bulletinTime": "2026-12-17T14:00:00.000Z",
@@ -1527,56 +1577,6 @@
       {
        "cover": "BKN",
        "base": 12000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETHF",
-   "dbPopTime": "2026-12-17T13:06:33.564Z",
-   "bulletinTime": "2026-12-17T11:00:00.000Z",
-   "issueTime": "2026-12-17T13:01:00.000Z",
-   "validTimeFrom": 1797508800,
-   "validTimeTo": 1797541200,
-   "rawTAF": "TAF AMD ETHF 171301Z 1712/1721 20007KT 9999 NSW BKN020 BKN050",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.114,
-   "lon": 9.286,
-   "elev": 171,
-   "prior": 5,
-   "name": "Fritzlar Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797508800,
-     "timeTo": 1797541200,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 200,
-     "wspd": 7,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 2000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 5000,
        "type": null
       }
      ],
