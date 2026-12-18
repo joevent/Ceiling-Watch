@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T04:30:32.816709+00:00",
+ "generated": "2026-12-18T04:45:28.026926+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -875,6 +875,93 @@
    ]
   },
   {
+   "icaoId": "ETNN",
+   "dbPopTime": "2026-12-17T14:36:19.143Z",
+   "bulletinTime": "2026-12-17T14:00:00.000Z",
+   "issueTime": "2026-12-17T14:18:00.000Z",
+   "validTimeFrom": 1797519600,
+   "validTimeTo": 1797552000,
+   "rawTAF": "TAF ETNN 171418Z 1715/1724 20006KT 9999 NSW FEW010 SCT015 BKN020 BECMG 1715/1717 18005KT 9999 NSW SCT020 BKN025",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.829,
+   "lon": 6.66,
+   "elev": 108,
+   "prior": 5,
+   "name": "Noervenich ",
+   "fcsts": [
+    {
+     "timeFrom": 1797519600,
+     "timeTo": 1797552000,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 200,
+     "wspd": 6,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 1000,
+       "type": null
+      },
+      {
+       "cover": "SCT",
+       "base": 1500,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 2000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797519600,
+     "timeTo": 1797552000,
+     "timeBec": 1797526800,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 180,
+     "wspd": 5,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 2000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 2500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETSB",
    "dbPopTime": "2026-12-17T14:36:19.193Z",
    "bulletinTime": "2026-12-17T14:00:00.000Z",
@@ -992,93 +1079,6 @@
       {
        "cover": "BKN",
        "base": 12000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETNN",
-   "dbPopTime": "2026-12-17T14:36:19.143Z",
-   "bulletinTime": "2026-12-17T14:00:00.000Z",
-   "issueTime": "2026-12-17T14:18:00.000Z",
-   "validTimeFrom": 1797519600,
-   "validTimeTo": 1797552000,
-   "rawTAF": "TAF ETNN 171418Z 1715/1724 20006KT 9999 NSW FEW010 SCT015 BKN020 BECMG 1715/1717 18005KT 9999 NSW SCT020 BKN025",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.829,
-   "lon": 6.66,
-   "elev": 108,
-   "prior": 5,
-   "name": "Noervenich ",
-   "fcsts": [
-    {
-     "timeFrom": 1797519600,
-     "timeTo": 1797552000,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 200,
-     "wspd": 6,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 1000,
-       "type": null
-      },
-      {
-       "cover": "SCT",
-       "base": 1500,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797519600,
-     "timeTo": 1797552000,
-     "timeBec": 1797526800,
-     "fcstChange": "BECMG",
-     "probability": null,
-     "wdir": 180,
-     "wspd": 5,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 2000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 2500,
        "type": null
       }
      ],
