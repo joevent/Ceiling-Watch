@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T10:30:33.845865+00:00",
+ "generated": "2026-12-18T10:45:25.985002+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -810,6 +810,78 @@
    ]
   },
   {
+   "icaoId": "EDLW",
+   "dbPopTime": "2026-12-18T05:25:28.545Z",
+   "bulletinTime": "2026-12-18T05:00:00.000Z",
+   "issueTime": "2026-12-18T05:00:00.000Z",
+   "validTimeFrom": 1797573600,
+   "validTimeTo": 1797660000,
+   "rawTAF": "TAF EDLW 180500Z 1806/1906 16008KT 9999 SCT030 BECMG 1817/1820 17013KT",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.518,
+   "lon": 7.612,
+   "elev": 122,
+   "prior": 4,
+   "name": "Dortmund Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797573600,
+     "timeTo": 1797613200,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 160,
+     "wspd": 8,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 3000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797613200,
+     "timeTo": 1797660000,
+     "timeBec": 1797624000,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 170,
+     "wspd": 13,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 3000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETHF",
    "dbPopTime": "2026-12-18T08:36:30.791Z",
    "bulletinTime": "2026-12-18T08:00:00.000Z",
@@ -1052,78 +1124,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDLW",
-   "dbPopTime": "2026-12-18T05:25:28.545Z",
-   "bulletinTime": "2026-12-18T05:00:00.000Z",
-   "issueTime": "2026-12-18T05:00:00.000Z",
-   "validTimeFrom": 1797573600,
-   "validTimeTo": 1797660000,
-   "rawTAF": "TAF EDLW 180500Z 1806/1906 16008KT 9999 SCT030 BECMG 1817/1820 17013KT",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.518,
-   "lon": 7.612,
-   "elev": 122,
-   "prior": 4,
-   "name": "Dortmund Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797573600,
-     "timeTo": 1797613200,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 160,
-     "wspd": 8,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 3000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797613200,
-     "timeTo": 1797660000,
-     "timeBec": 1797624000,
-     "fcstChange": "BECMG",
-     "probability": null,
-     "wdir": 170,
-     "wspd": 13,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 3000,
        "type": null
       }
      ],
