@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T03:00:48.143119+00:00",
+ "generated": "2026-12-18T03:15:20.508647+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -60,7 +60,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-18T02:55:33.452Z",
+   "receiptTime": "2026-12-18T03:06:26.367Z",
    "obsTime": 1797562200,
    "reportTime": "2026-12-18T03:00:00.000Z",
    "temp": 4,
@@ -380,6 +380,51 @@
       {
        "cover": "BKN",
        "base": 3500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "EDDG",
+   "dbPopTime": "2026-12-17T23:25:26.596Z",
+   "bulletinTime": "2026-12-17T23:00:00.000Z",
+   "issueTime": "2026-12-17T23:00:00.000Z",
+   "validTimeFrom": 1797552000,
+   "validTimeTo": 1797638400,
+   "rawTAF": "TAF EDDG 172300Z 1800/1824 13005KT 9999 SCT040",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 52.135,
+   "lon": 7.697,
+   "elev": 46,
+   "prior": 2,
+   "name": "Münster/Osnabrück Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797552000,
+     "timeTo": 1797638400,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 130,
+     "wspd": 5,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 4000,
        "type": null
       }
      ],
@@ -1042,51 +1087,6 @@
       {
        "cover": "BKN",
        "base": 12000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDDG",
-   "dbPopTime": "2026-12-17T23:25:26.596Z",
-   "bulletinTime": "2026-12-17T23:00:00.000Z",
-   "issueTime": "2026-12-17T23:00:00.000Z",
-   "validTimeFrom": 1797552000,
-   "validTimeTo": 1797638400,
-   "rawTAF": "TAF EDDG 172300Z 1800/1824 13005KT 9999 SCT040",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 52.135,
-   "lon": 7.697,
-   "elev": 46,
-   "prior": 2,
-   "name": "Münster/Osnabrück Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797552000,
-     "timeTo": 1797638400,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 130,
-     "wspd": 5,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 4000,
        "type": null
       }
      ],
