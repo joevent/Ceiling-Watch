@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T16:00:46.665861+00:00",
+ "generated": "2026-12-18T16:15:22.054751+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -370,72 +370,6 @@
        "type": null
       }
      ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDDG",
-   "dbPopTime": "2026-12-18T11:25:30.486Z",
-   "bulletinTime": "2026-12-18T11:00:00.000Z",
-   "issueTime": "2026-12-18T11:00:00.000Z",
-   "validTimeFrom": 1797595200,
-   "validTimeTo": 1797681600,
-   "rawTAF": "TAF EDDG 181100Z 1812/1912 15006KT CAVOK PROB30 TEMPO 1910/1912 16011KT RA",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 52.135,
-   "lon": 7.697,
-   "elev": 46,
-   "prior": 2,
-   "name": "Münster/Osnabrück Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797595200,
-     "timeTo": 1797681600,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 150,
-     "wspd": 6,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "NSC",
-       "base": null,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797674400,
-     "timeTo": 1797681600,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": 30,
-     "wdir": 160,
-     "wspd": 11,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "RA",
-     "notDecoded": null,
-     "clouds": [],
      "icgTurb": [],
      "temp": []
     }
@@ -944,12 +878,12 @@
   },
   {
    "icaoId": "EDLP",
-   "dbPopTime": "2026-12-18T11:25:30.606Z",
+   "dbPopTime": "2026-12-18T16:10:25.332Z",
    "bulletinTime": "2026-12-18T11:00:00.000Z",
-   "issueTime": "2026-12-18T11:00:00.000Z",
-   "validTimeFrom": 1797595200,
+   "issueTime": "2026-12-18T15:20:00.000Z",
+   "validTimeFrom": 1797606000,
    "validTimeTo": 1797681600,
-   "rawTAF": "TAF EDLP 181100Z 1812/1912 13007KT CAVOK TEMPO 1906/1912 16015G25KT",
+   "rawTAF": "TAF AMD EDLP 181520Z 1815/1912 16010KT 9999 FEW045 BECMG 1908/1910 16015KT TEMPO 1910/1912 16015G25KT",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.614,
@@ -959,13 +893,13 @@
    "name": "Paderborn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1797595200,
-     "timeTo": 1797681600,
+     "timeFrom": 1797606000,
+     "timeTo": 1797667200,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
-     "wdir": 130,
-     "wspd": 7,
+     "wdir": 160,
+     "wspd": 10,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
@@ -973,12 +907,12 @@
      "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": "NSW",
+     "wxString": null,
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "NSC",
-       "base": null,
+       "cover": "FEW",
+       "base": 4500,
        "type": null
       }
      ],
@@ -986,7 +920,34 @@
      "temp": []
     },
     {
-     "timeFrom": 1797660000,
+     "timeFrom": 1797667200,
+     "timeTo": 1797681600,
+     "timeBec": 1797674400,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 160,
+     "wspd": 15,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 4500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797674400,
      "timeTo": 1797681600,
      "timeBec": null,
      "fcstChange": "TEMPO",
@@ -1347,6 +1308,72 @@
        "type": null
       }
      ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "EDDG",
+   "dbPopTime": "2026-12-18T11:25:30.486Z",
+   "bulletinTime": "2026-12-18T11:00:00.000Z",
+   "issueTime": "2026-12-18T11:00:00.000Z",
+   "validTimeFrom": 1797595200,
+   "validTimeTo": 1797681600,
+   "rawTAF": "TAF EDDG 181100Z 1812/1912 15006KT CAVOK PROB30 TEMPO 1910/1912 16011KT RA",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 52.135,
+   "lon": 7.697,
+   "elev": 46,
+   "prior": 2,
+   "name": "Münster/Osnabrück Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797595200,
+     "timeTo": 1797681600,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 150,
+     "wspd": 6,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "NSC",
+       "base": null,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797674400,
+     "timeTo": 1797681600,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": 30,
+     "wdir": 160,
+     "wspd": 11,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "RA",
+     "notDecoded": null,
+     "clouds": [],
      "icgTurb": [],
      "temp": []
     }
