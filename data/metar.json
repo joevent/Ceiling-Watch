@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T22:01:53.211921+00:00",
+ "generated": "2026-12-19T22:15:23.014807+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -47,7 +47,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-19T21:55:36.548Z",
+   "receiptTime": "2026-12-19T22:06:10.482Z",
    "obsTime": 1797717000,
    "reportTime": "2026-12-19T22:00:00.000Z",
    "temp": 6,
@@ -834,6 +834,132 @@
    ]
   },
   {
+   "icaoId": "EDGS",
+   "dbPopTime": "2026-12-19T17:25:31.765Z",
+   "bulletinTime": "2026-12-19T17:00:00.000Z",
+   "issueTime": "2026-12-19T17:00:00.000Z",
+   "validTimeFrom": 1797703200,
+   "validTimeTo": 1797735600,
+   "rawTAF": "TAF EDGS 191700Z 1918/2003 18012KT 6000 BKN007 TEMPO 1918/2003 1200 BR OVC001 PROB30 TEMPO 1918/2003 0100 FG VV000 BECMG 1921/1924 2500 BR BKN003",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.708,
+   "lon": 8.083,
+   "elev": 595,
+   "prior": 4,
+   "name": "Siegerland Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797703200,
+     "timeTo": 1797714000,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 180,
+     "wspd": 12,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 3.73,
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 700,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797703200,
+     "timeTo": 1797735600,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 0.75,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "BR",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "OVC",
+       "base": 100,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797703200,
+     "timeTo": 1797735600,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": 30,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 0.06,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "FG",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "OVX",
+       "base": null,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797714000,
+     "timeTo": 1797735600,
+     "timeBec": 1797724800,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 180,
+     "wspd": 12,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 1.55,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "BR",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 300,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "EDLP",
    "dbPopTime": "2026-12-19T17:25:29.555Z",
    "bulletinTime": "2026-12-19T17:00:00.000Z",
@@ -1295,132 +1421,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDGS",
-   "dbPopTime": "2026-12-19T17:25:31.765Z",
-   "bulletinTime": "2026-12-19T17:00:00.000Z",
-   "issueTime": "2026-12-19T17:00:00.000Z",
-   "validTimeFrom": 1797703200,
-   "validTimeTo": 1797735600,
-   "rawTAF": "TAF EDGS 191700Z 1918/2003 18012KT 6000 BKN007 TEMPO 1918/2003 1200 BR OVC001 PROB30 TEMPO 1918/2003 0100 FG VV000 BECMG 1921/1924 2500 BR BKN003",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.708,
-   "lon": 8.083,
-   "elev": 595,
-   "prior": 4,
-   "name": "Siegerland Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797703200,
-     "timeTo": 1797714000,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 180,
-     "wspd": 12,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 3.73,
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 700,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797703200,
-     "timeTo": 1797735600,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": null,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 0.75,
-     "altim": null,
-     "vertVis": null,
-     "wxString": "BR",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "OVC",
-       "base": 100,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797703200,
-     "timeTo": 1797735600,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": 30,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 0.06,
-     "altim": null,
-     "vertVis": null,
-     "wxString": "FG",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "OVX",
-       "base": null,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797714000,
-     "timeTo": 1797735600,
-     "timeBec": 1797724800,
-     "fcstChange": "BECMG",
-     "probability": null,
-     "wdir": 180,
-     "wspd": 12,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 1.55,
-     "altim": null,
-     "vertVis": null,
-     "wxString": "BR",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 300,
        "type": null
       }
      ],
