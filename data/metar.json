@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T00:45:29.693846+00:00",
+ "generated": "2026-12-20T00:51:18.713057+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -525,6 +525,78 @@
       {
        "cover": "FEW",
        "base": 3500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "EDDL",
+   "dbPopTime": "2026-12-19T23:25:27.278Z",
+   "bulletinTime": "2026-12-19T23:00:00.000Z",
+   "issueTime": "2026-12-19T23:00:00.000Z",
+   "validTimeFrom": 1797724800,
+   "validTimeTo": 1797832800,
+   "rawTAF": "TAF EDDL 192300Z 2000/2106 15011KT 9999 FEW030 BECMG 2013/2016 16005KT",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.296,
+   "lon": 6.769,
+   "elev": 37,
+   "prior": 3,
+   "name": "Düsseldorf Intl",
+   "fcsts": [
+    {
+     "timeFrom": 1797724800,
+     "timeTo": 1797771600,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 150,
+     "wspd": 11,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 3000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797771600,
+     "timeTo": 1797832800,
+     "timeBec": 1797782400,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 160,
+     "wspd": 5,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 3000,
        "type": null
       }
      ],
@@ -1187,78 +1259,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDDL",
-   "dbPopTime": "2026-12-19T23:25:27.278Z",
-   "bulletinTime": "2026-12-19T23:00:00.000Z",
-   "issueTime": "2026-12-19T23:00:00.000Z",
-   "validTimeFrom": 1797724800,
-   "validTimeTo": 1797832800,
-   "rawTAF": "TAF EDDL 192300Z 2000/2106 15011KT 9999 FEW030 BECMG 2013/2016 16005KT",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.296,
-   "lon": 6.769,
-   "elev": 37,
-   "prior": 3,
-   "name": "Düsseldorf Intl",
-   "fcsts": [
-    {
-     "timeFrom": 1797724800,
-     "timeTo": 1797771600,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 150,
-     "wspd": 11,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 3000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1797771600,
-     "timeTo": 1797832800,
-     "timeBec": 1797782400,
-     "fcstChange": "BECMG",
-     "probability": null,
-     "wdir": 160,
-     "wspd": 5,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 3000,
        "type": null
       }
      ],
