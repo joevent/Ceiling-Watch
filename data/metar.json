@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T06:45:31.625816+00:00",
+ "generated": "2026-12-20T07:00:35.170055+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -1145,6 +1145,51 @@
    ]
   },
   {
+   "icaoId": "EDLW",
+   "dbPopTime": "2026-12-20T05:25:40.302Z",
+   "bulletinTime": "2026-12-20T05:00:00.000Z",
+   "issueTime": "2026-12-20T05:00:00.000Z",
+   "validTimeFrom": 1797746400,
+   "validTimeTo": 1797832800,
+   "rawTAF": "TAF EDLW 200500Z 2006/2106 16005KT 9999 FEW035",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.518,
+   "lon": 7.612,
+   "elev": 122,
+   "prior": 4,
+   "name": "Dortmund Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797746400,
+     "timeTo": 1797832800,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 160,
+     "wspd": 5,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 3500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETHF",
    "dbPopTime": "2026-12-18T08:36:30.791Z",
    "bulletinTime": "2026-12-18T08:00:00.000Z",
@@ -1387,51 +1432,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDLW",
-   "dbPopTime": "2026-12-20T05:25:40.302Z",
-   "bulletinTime": "2026-12-20T05:00:00.000Z",
-   "issueTime": "2026-12-20T05:00:00.000Z",
-   "validTimeFrom": 1797746400,
-   "validTimeTo": 1797832800,
-   "rawTAF": "TAF EDLW 200500Z 2006/2106 16005KT 9999 FEW035",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.518,
-   "lon": 7.612,
-   "elev": 122,
-   "prior": 4,
-   "name": "Dortmund Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797746400,
-     "timeTo": 1797832800,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 160,
-     "wspd": 5,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 3500,
        "type": null
       }
      ],
