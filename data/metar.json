@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T08:00:41.835584+00:00",
+ "generated": "2026-12-21T08:15:25.591527+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -61,7 +61,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-21T07:55:29.902Z",
+   "receiptTime": "2026-12-21T08:06:10.818Z",
    "obsTime": 1797839400,
    "reportTime": "2026-12-21T08:00:00.000Z",
    "temp": 4,
@@ -732,12 +732,12 @@
   },
   {
    "icaoId": "EDDK",
-   "dbPopTime": "2026-12-21T05:25:34.114Z",
+   "dbPopTime": "2026-12-21T08:13:25.738Z",
    "bulletinTime": "2026-12-21T05:00:00.000Z",
-   "issueTime": "2026-12-21T05:00:00.000Z",
-   "validTimeFrom": 1797832800,
+   "issueTime": "2026-12-21T08:09:00.000Z",
+   "validTimeFrom": 1797840000,
    "validTimeTo": 1797940800,
-   "rawTAF": "TAF EDDK 210500Z 2106/2212 14004KT 9999 BKN030 PROB30 TEMPO 2107/2113 BKN012 BECMG 2118/2119 13009KT",
+   "rawTAF": "TAF AMD EDDK 210809Z 2108/2212 14004KT 9999 BKN008 BECMG 2108/2110 BKN015 PROB30 TEMPO 2110/2113 BKN012 BECMG 2118/2119 13009KT",
    "mostRecent": 1,
    "remarks": "",
    "lat": 50.865,
@@ -747,8 +747,8 @@
    "name": "Koln-Bonn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1797832800,
-     "timeTo": 1797876000,
+     "timeFrom": 1797840000,
+     "timeTo": 1797940800,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
@@ -766,7 +766,7 @@
      "clouds": [
       {
        "cover": "BKN",
-       "base": 3000,
+       "base": 800,
        "type": null
       }
      ],
@@ -774,7 +774,34 @@
      "temp": []
     },
     {
-     "timeFrom": 1797836400,
+     "timeFrom": 1797840000,
+     "timeTo": 1797876000,
+     "timeBec": 1797847200,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 140,
+     "wspd": 4,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1500,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797847200,
      "timeTo": 1797858000,
      "timeBec": null,
      "fcstChange": "TEMPO",
@@ -820,7 +847,7 @@
      "clouds": [
       {
        "cover": "BKN",
-       "base": 3000,
+       "base": 1500,
        "type": null
       }
      ],
