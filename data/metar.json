@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T19:34:00.212282+00:00",
+ "generated": "2026-12-21T19:45:24.934731+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -1108,12 +1108,12 @@
   },
   {
    "icaoId": "EDLP",
-   "dbPopTime": "2026-12-21T17:25:35.315Z",
+   "dbPopTime": "2026-12-21T19:43:27.910Z",
    "bulletinTime": "2026-12-21T17:00:00.000Z",
-   "issueTime": "2026-12-21T17:00:00.000Z",
-   "validTimeFrom": 1797876000,
+   "issueTime": "2026-12-21T19:28:00.000Z",
+   "validTimeFrom": 1797879600,
    "validTimeTo": 1797962400,
-   "rawTAF": "TAF EDLP 211700Z 2118/2218 16007KT 9999 BKN020",
+   "rawTAF": "TAF AMD EDLP 211928Z 2119/2218 VRB03KT 9999 BKN020 BECMG 2119/2122 14007KT",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.614,
@@ -1123,12 +1123,39 @@
    "name": "Paderborn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1797876000,
+     "timeFrom": 1797879600,
      "timeTo": 1797962400,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
-     "wdir": 160,
+     "wdir": "VRB",
+     "wspd": 3,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 2000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1797879600,
+     "timeTo": 1797962400,
+     "timeBec": 1797890400,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 140,
      "wspd": 7,
      "wgst": null,
      "wshearHgt": null,
