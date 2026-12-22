@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T23:30:38.739335+00:00",
+ "generated": "2026-12-22T23:45:29.295672+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -1248,12 +1248,12 @@
   },
   {
    "icaoId": "EDFH",
-   "dbPopTime": "2026-12-22T23:25:24.867Z",
+   "dbPopTime": "2026-12-22T23:43:28.038Z",
    "bulletinTime": "2026-12-22T23:00:00.000Z",
-   "issueTime": "2026-12-22T23:00:00.000Z",
+   "issueTime": "2026-12-22T23:40:00.000Z",
    "validTimeFrom": 1797984000,
    "validTimeTo": 1798070400,
-   "rawTAF": "TAF EDFH 222300Z 2300/2324 16007KT 9999 SCT004 BKN030 TEMPO 2300/2308 2000 DZRA BKN004 PROB30 TEMPO 2302/2308 0400 FG BKN001 BECMG 2302/2304 26007KT TEMPO 2313/2318 4000 DZRA BKN006 BECMG 2315/2317 25013KT TEMPO 2320/2324 4000 BR BKN008",
+   "rawTAF": "TAF COR EDFH 222340Z 2300/2324 20004KT 9999 SCT004 BKN030 TEMPO 2300/2308 2000 DZRA BKN004 PROB30 TEMPO 2302/2308 0400 FG BKN001 BECMG 2302/2304 26007KT TEMPO 2313/2318 4000 DZRA BKN006 BECMG 2315/2317 25013KT TEMPO 2320/2324 4000 BR BKN008",
    "mostRecent": 1,
    "remarks": "",
    "lat": 49.946,
@@ -1268,8 +1268,8 @@
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
-     "wdir": 160,
-     "wspd": 7,
+     "wdir": 200,
+     "wspd": 4,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
@@ -2112,56 +2112,6 @@
    ]
   },
   {
-   "icaoId": "ETNN",
-   "dbPopTime": "2026-12-18T08:36:31.200Z",
-   "bulletinTime": "2026-12-18T08:00:00.000Z",
-   "issueTime": "2026-12-18T08:08:00.000Z",
-   "validTimeFrom": 1797584400,
-   "validTimeTo": 1797616800,
-   "rawTAF": "TAF ETNN 180808Z 1809/1818 15008KT 9999 NSW SCT040 BKN100",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.829,
-   "lon": 6.66,
-   "elev": 108,
-   "prior": 5,
-   "name": "Noervenich ",
-   "fcsts": [
-    {
-     "timeFrom": 1797584400,
-     "timeTo": 1797616800,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 150,
-     "wspd": 8,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 4000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 10000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
    "icaoId": "ETSB",
    "dbPopTime": "2026-12-18T08:36:31.224Z",
    "bulletinTime": "2026-12-18T08:00:00.000Z",
@@ -2304,6 +2254,56 @@
       {
        "cover": "BKN",
        "base": 2000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "ETNN",
+   "dbPopTime": "2026-12-18T08:36:31.200Z",
+   "bulletinTime": "2026-12-18T08:00:00.000Z",
+   "issueTime": "2026-12-18T08:08:00.000Z",
+   "validTimeFrom": 1797584400,
+   "validTimeTo": 1797616800,
+   "rawTAF": "TAF ETNN 180808Z 1809/1818 15008KT 9999 NSW SCT040 BKN100",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.829,
+   "lon": 6.66,
+   "elev": 108,
+   "prior": 5,
+   "name": "Noervenich ",
+   "fcsts": [
+    {
+     "timeFrom": 1797584400,
+     "timeTo": 1797616800,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 150,
+     "wspd": 8,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 4000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 10000,
        "type": null
       }
      ],
