@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-24T07:50:23.815840+00:00",
+ "generated": "2026-12-24T08:00:49.992926+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
-   "receiptTime": "2026-12-24T07:25:31.327Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:55:32.202Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 10,
    "dewp": 9,
    "wdir": 250,
-   "wspd": 12,
-   "visib": 4.97,
+   "wspd": 11,
+   "visib": "6+",
    "altim": 1016,
    "qcField": 0,
    "wxString": "-RA",
    "metarType": "METAR",
-   "rawOb": "METAR EDLW 240720Z 25012KT 220V280 8000 -RA OVC008 10/09 Q1016",
+   "rawOb": "METAR EDLW 240750Z 25011KT 9999 -RA BKN008 OVC014 10/09 Q1016",
    "lat": 51.518,
    "lon": 7.612,
    "elev": 122,
@@ -23,28 +23,32 @@
    "cover": "OVC",
    "clouds": [
     {
-     "cover": "OVC",
+     "cover": "BKN",
      "base": 800
+    },
+    {
+     "cover": "OVC",
+     "base": 1400
     }
    ],
    "fltCat": "IFR"
   },
   {
    "icaoId": "EDLP",
-   "receiptTime": "2026-12-24T07:25:31.294Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:55:32.171Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 9,
-   "dewp": 9,
+   "dewp": 8,
    "wdir": 310,
    "wspd": 11,
-   "wgst": 22,
-   "visib": 2.49,
+   "wgst": 21,
+   "visib": 1.74,
    "altim": 1015,
    "qcField": 0,
    "wxString": "RA",
    "metarType": "METAR",
-   "rawOb": "METAR EDLP 240720Z 31011G22KT 260V350 4000 RA OVC005 09/09 Q1015",
+   "rawOb": "METAR EDLP 240750Z 31011G21KT 280V010 2800 RA SCT003 BKN005 OVC010 09/08 Q1015",
    "lat": 51.614,
    "lon": 8.616,
    "elev": 211,
@@ -52,26 +56,35 @@
    "cover": "OVC",
    "clouds": [
     {
-     "cover": "OVC",
+     "cover": "SCT",
+     "base": 300
+    },
+    {
+     "cover": "BKN",
      "base": 500
+    },
+    {
+     "cover": "OVC",
+     "base": 1000
     }
    ],
    "fltCat": "IFR"
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-24T07:26:10.799Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:55:32.083Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 7,
    "dewp": 7,
    "wdir": 270,
-   "wspd": 18,
-   "visib": 4.97,
-   "altim": 1016,
+   "wspd": 19,
+   "wgst": 31,
+   "visib": "6+",
+   "altim": 1017,
    "qcField": 2,
    "metarType": "METAR",
-   "rawOb": "METAR EDGS 240720Z AUTO 27018KT 8000 // SCT002/// OVC005/// 07/07 Q1016",
+   "rawOb": "METAR EDGS 240750Z AUTO 27019G31KT 9999 // SCT002/// OVC004/// 07/07 Q1017",
    "lat": 50.708,
    "lon": 8.083,
    "elev": 595,
@@ -84,16 +97,16 @@
     },
     {
      "cover": "OVC",
-     "base": 500
+     "base": 400
     }
    ],
-   "fltCat": "IFR"
+   "fltCat": "LIFR"
   },
   {
    "icaoId": "EDDK",
-   "receiptTime": "2026-12-24T07:26:08.096Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:56:12.390Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 10,
    "dewp": 9,
    "wdir": 270,
@@ -103,42 +116,47 @@
    "qcField": 2,
    "wxString": "-RA",
    "metarType": "METAR",
-   "rawOb": "METAR EDDK 240720Z AUTO 27015KT 9999 -RA BKN016 10/09 Q1019 RERA TEMPO RA BKN014",
+   "rawOb": "METAR EDDK 240750Z AUTO 27015KT 9999 -RA BKN016 OVC022 10/09 Q1019 RERA TEMPO RA BKN014",
    "lat": 50.865,
    "lon": 7.157,
    "elev": 92,
    "name": "Koln-Bonn Arpt, NT, DE",
-   "cover": "BKN",
+   "cover": "OVC",
    "clouds": [
     {
      "cover": "BKN",
      "base": 1600
+    },
+    {
+     "cover": "OVC",
+     "base": 2200
     }
    ],
    "fltCat": "MVFR"
   },
   {
    "icaoId": "EDDL",
-   "receiptTime": "2026-12-24T07:26:08.109Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:56:12.407Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 11,
    "dewp": 9,
    "wdir": 270,
-   "wspd": 14,
-   "visib": "6+",
+   "wspd": 15,
+   "visib": 4.35,
    "altim": 1018,
    "qcField": 2,
+   "wxString": "-RA",
    "metarType": "METAR",
-   "rawOb": "METAR EDDL 240720Z AUTO 27014KT 250V310 9999 BKN013 11/09 Q1018 TEMPO RA BKN015",
+   "rawOb": "METAR EDDL 240750Z AUTO 27015KT 7000 -RA OVC013 11/09 Q1018 TEMPO RA",
    "lat": 51.296,
    "lon": 6.769,
    "elev": 37,
    "name": "Düsseldorf Intl, NT, DE",
-   "cover": "BKN",
+   "cover": "OVC",
    "clouds": [
     {
-     "cover": "BKN",
+     "cover": "OVC",
      "base": 1300
     }
    ],
@@ -146,9 +164,9 @@
   },
   {
    "icaoId": "EDDG",
-   "receiptTime": "2026-12-24T07:23:33.162Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:53:26.032Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 9,
    "dewp": 7,
    "wdir": 280,
@@ -158,25 +176,29 @@
    "qcField": 18,
    "wxString": "-RA",
    "metarType": "METAR",
-   "rawOb": "METAR EDDG 240720Z AUTO 28010KT 260V320 9999 -RA BKN045 09/07 Q1015 NOSIG",
+   "rawOb": "METAR EDDG 240750Z AUTO 28010KT 9999 -RA BKN039 OVC046 09/07 Q1015 NOSIG",
    "lat": 52.135,
    "lon": 7.697,
    "elev": 46,
    "name": "Münster/Osnabrück Arpt, NT, DE",
-   "cover": "BKN",
+   "cover": "OVC",
    "clouds": [
     {
      "cover": "BKN",
-     "base": 4500
+     "base": 3900
+    },
+    {
+     "cover": "OVC",
+     "base": 4600
     }
    ],
    "fltCat": "VFR"
   },
   {
    "icaoId": "EDFH",
-   "receiptTime": "2026-12-24T07:25:34.123Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:55:31.355Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 7,
    "dewp": 6,
    "wdir": 270,
@@ -185,7 +207,7 @@
    "altim": 1021,
    "qcField": 0,
    "metarType": "METAR",
-   "rawOb": "METAR EDFH 240720Z 27015KT 9999 SCT004 OVC007 07/06 Q1021",
+   "rawOb": "METAR EDFH 240750Z 27015KT 9999 SCT005 OVC008 07/06 Q1021",
    "lat": 49.946,
    "lon": 7.265,
    "elev": 494,
@@ -194,20 +216,20 @@
    "clouds": [
     {
      "cover": "SCT",
-     "base": 400
+     "base": 500
     },
     {
      "cover": "OVC",
-     "base": 700
+     "base": 800
     }
    ],
    "fltCat": "IFR"
   },
   {
    "icaoId": "EDDF",
-   "receiptTime": "2026-12-24T07:23:31.882Z",
-   "obsTime": 1798096800,
-   "reportTime": "2026-12-24T07:20:00.000Z",
+   "receiptTime": "2026-12-24T07:53:26.474Z",
+   "obsTime": 1798098600,
+   "reportTime": "2026-12-24T08:00:00.000Z",
    "temp": 9,
    "dewp": 7,
    "wdir": 210,
@@ -216,16 +238,20 @@
    "altim": 1019,
    "qcField": 18,
    "metarType": "METAR",
-   "rawOb": "METAR EDDF 240720Z AUTO 21014KT 9999 BKN014 09/07 Q1019 NOSIG",
+   "rawOb": "METAR EDDF 240750Z AUTO 21014KT 9999 BKN014 OVC019 09/07 Q1019 NOSIG",
    "lat": 50.045,
    "lon": 8.598,
    "elev": 113,
    "name": "Frankfurt/Main Arpt, HE, DE",
-   "cover": "BKN",
+   "cover": "OVC",
    "clouds": [
     {
      "cover": "BKN",
      "base": 1400
+    },
+    {
+     "cover": "OVC",
+     "base": 1900
     }
    ],
    "fltCat": "MVFR"
@@ -1859,6 +1885,56 @@
    ]
   },
   {
+   "icaoId": "ETHF",
+   "dbPopTime": "2026-12-18T08:36:30.791Z",
+   "bulletinTime": "2026-12-18T08:00:00.000Z",
+   "issueTime": "2026-12-18T08:20:00.000Z",
+   "validTimeFrom": 1797584400,
+   "validTimeTo": 1797616800,
+   "rawTAF": "TAF ETHF 180820Z 1809/1818 VRB03KT 9999 NSW FEW030 BKN100",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.114,
+   "lon": 9.286,
+   "elev": 171,
+   "prior": 5,
+   "name": "Fritzlar Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797584400,
+     "timeTo": 1797616800,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": "VRB",
+     "wspd": 3,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 3000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 10000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETNN",
    "dbPopTime": "2026-12-18T08:36:31.200Z",
    "bulletinTime": "2026-12-18T08:00:00.000Z",
@@ -2051,56 +2127,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETHF",
-   "dbPopTime": "2026-12-18T08:36:30.791Z",
-   "bulletinTime": "2026-12-18T08:00:00.000Z",
-   "issueTime": "2026-12-18T08:20:00.000Z",
-   "validTimeFrom": 1797584400,
-   "validTimeTo": 1797616800,
-   "rawTAF": "TAF ETHF 180820Z 1809/1818 VRB03KT 9999 NSW FEW030 BKN100",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.114,
-   "lon": 9.286,
-   "elev": 171,
-   "prior": 5,
-   "name": "Fritzlar Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797584400,
-     "timeTo": 1797616800,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": "VRB",
-     "wspd": 3,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 3000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 10000,
        "type": null
       }
      ],
