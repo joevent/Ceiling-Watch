@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T14:30:45.735657+00:00",
+ "generated": "2026-12-25T14:45:24.392326+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -696,12 +696,12 @@
   },
   {
    "icaoId": "EDDL",
-   "dbPopTime": "2026-12-25T11:25:26.402Z",
+   "dbPopTime": "2026-12-25T14:43:25.113Z",
    "bulletinTime": "2026-12-25T11:00:00.000Z",
-   "issueTime": "2026-12-25T11:00:00.000Z",
-   "validTimeFrom": 1798200000,
+   "issueTime": "2026-12-25T14:38:00.000Z",
+   "validTimeFrom": 1798207200,
    "validTimeTo": 1798308000,
-   "rawTAF": "TAF EDDL 251100Z 2512/2618 24008KT 8000 OVC007 TEMPO 2512/2606 2500 -DZ BR OVC004 PROB30 TEMPO 2600/2608 BKN012 BECMG 2606/2609 18010KT SCT012 BKN020",
+   "rawTAF": "TAF AMD EDDL 251438Z 2514/2618 24008KT 8000 BKN008 TEMPO 2514/2606 2500 -DZ BR OVC004 PROB40 TEMPO 2514/2518 SCT008 BKN020 PROB30 TEMPO 2600/2608 BKN012 BECMG 2606/2609 18010KT SCT012 BKN020",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.296,
@@ -711,7 +711,7 @@
    "name": "Düsseldorf Intl",
    "fcsts": [
     {
-     "timeFrom": 1798200000,
+     "timeFrom": 1798207200,
      "timeTo": 1798264800,
      "timeBec": null,
      "fcstChange": null,
@@ -729,8 +729,8 @@
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "OVC",
-       "base": 700,
+       "cover": "BKN",
+       "base": 800,
        "type": null
       }
      ],
@@ -738,7 +738,7 @@
      "temp": []
     },
     {
-     "timeFrom": 1798200000,
+     "timeFrom": 1798207200,
      "timeTo": 1798264800,
      "timeBec": null,
      "fcstChange": "TEMPO",
@@ -758,6 +758,38 @@
       {
        "cover": "OVC",
        "base": 400,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1798207200,
+     "timeTo": 1798221600,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": 40,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 800,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 2000,
        "type": null
       }
      ],
