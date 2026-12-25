@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T11:30:28.546874+00:00",
+ "generated": "2026-12-25T11:45:23.876383+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -169,19 +169,19 @@
   },
   {
    "icaoId": "EDFH",
-   "receiptTime": "2026-12-25T10:55:35.995Z",
-   "obsTime": 1798195800,
-   "reportTime": "2026-12-25T11:00:00.000Z",
+   "receiptTime": "2026-12-25T11:37:22.747Z",
+   "obsTime": 1798197600,
+   "reportTime": "2026-12-25T11:20:00.000Z",
    "temp": 8,
-   "dewp": 7,
-   "wdir": 260,
-   "wspd": 11,
-   "visib": 0.19,
+   "dewp": 8,
+   "wdir": 270,
+   "wspd": 10,
+   "visib": 0.22,
    "altim": 1028,
-   "qcField": 0,
+   "qcField": 1,
    "wxString": "-DZ FG",
    "metarType": "METAR",
-   "rawOb": "METAR EDFH 251050Z 26011KT 230V290 0300 R21/0400N -DZ FG VV/// 08/07 Q1028",
+   "rawOb": "METAR EDFH 251120Z COR 27010KT 0350 R21/0400N -DZ FG VV/// 08/08 Q1028",
    "lat": 49.946,
    "lon": 7.265,
    "elev": 494,
@@ -830,6 +830,78 @@
    ]
   },
   {
+   "icaoId": "EDFH",
+   "dbPopTime": "2026-12-25T11:25:24.009Z",
+   "bulletinTime": "2026-12-25T11:00:00.000Z",
+   "issueTime": "2026-12-25T11:00:00.000Z",
+   "validTimeFrom": 1798200000,
+   "validTimeTo": 1798286400,
+   "rawTAF": "TAF EDFH 251100Z 2512/2612 27010KT 0300 FG VV001 TEMPO 2512/2612 1500 -DZ BCFG BKN003",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 49.946,
+   "lon": 7.265,
+   "elev": 494,
+   "prior": 4,
+   "name": "Frankfurt/Hahn Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1798200000,
+     "timeTo": 1798286400,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 270,
+     "wspd": 10,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 0.19,
+     "altim": null,
+     "vertVis": 100,
+     "wxString": "FG",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "OVX",
+       "base": null,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1798200000,
+     "timeTo": 1798286400,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 0.93,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "-DZ BCFG",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 300,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "EDGS",
    "dbPopTime": "2026-12-24T08:58:28.519Z",
    "bulletinTime": "2026-12-24T08:00:00.000Z",
@@ -1432,78 +1504,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "EDFH",
-   "dbPopTime": "2026-12-25T11:25:24.009Z",
-   "bulletinTime": "2026-12-25T11:00:00.000Z",
-   "issueTime": "2026-12-25T11:00:00.000Z",
-   "validTimeFrom": 1798200000,
-   "validTimeTo": 1798286400,
-   "rawTAF": "TAF EDFH 251100Z 2512/2612 27010KT 0300 FG VV001 TEMPO 2512/2612 1500 -DZ BCFG BKN003",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 49.946,
-   "lon": 7.265,
-   "elev": 494,
-   "prior": 4,
-   "name": "Frankfurt/Hahn Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1798200000,
-     "timeTo": 1798286400,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 270,
-     "wspd": 10,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 0.19,
-     "altim": null,
-     "vertVis": 100,
-     "wxString": "FG",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "OVX",
-       "base": null,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1798200000,
-     "timeTo": 1798286400,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": null,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 0.93,
-     "altim": null,
-     "vertVis": null,
-     "wxString": "-DZ BCFG",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 300,
        "type": null
       }
      ],
