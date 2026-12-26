@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T04:30:33.622294+00:00",
+ "generated": "2026-12-26T04:45:25.011812+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -1405,12 +1405,12 @@
   },
   {
    "icaoId": "EDLW",
-   "dbPopTime": "2026-12-25T20:58:27.354Z",
-   "bulletinTime": "2026-12-25T17:00:00.000Z",
-   "issueTime": "2026-12-25T20:54:00.000Z",
-   "validTimeFrom": 1798228800,
-   "validTimeTo": 1798308000,
-   "rawTAF": "TAF AMD EDLW 252054Z 2520/2618 22009KT 8000 BKN012 TEMPO 2520/2606 3500 -DZ BR OVC008 PROB30 TEMPO 2520/2524 2500 DZ BKN004 BECMG 2607/2610 SCT007 BKN015",
+   "dbPopTime": "2026-12-26T04:31:17.996Z",
+   "bulletinTime": "2026-12-25T23:00:00.000Z",
+   "issueTime": "2026-12-26T04:26:00.000Z",
+   "validTimeFrom": 1798261200,
+   "validTimeTo": 1798329600,
+   "rawTAF": "TAF EDLW 260426Z 2605/2624 20011KT 9999 BKN020 PROB30 TEMPO 2605/2609 BKN010 TEMPO 2620/2624 23015G25KT SHRA BKN020TCU",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.518,
@@ -1420,18 +1420,18 @@
    "name": "Dortmund Arpt",
    "fcsts": [
     {
-     "timeFrom": 1798228800,
-     "timeTo": 1798268400,
+     "timeFrom": 1798261200,
+     "timeTo": 1798329600,
      "timeBec": null,
      "fcstChange": null,
      "probability": null,
-     "wdir": 220,
-     "wspd": 9,
+     "wdir": 200,
+     "wspd": 11,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": 4.97,
+     "visib": "6+",
      "altim": null,
      "vertVis": null,
      "wxString": null,
@@ -1439,7 +1439,7 @@
      "clouds": [
       {
        "cover": "BKN",
-       "base": 1200,
+       "base": 2000,
        "type": null
       }
      ],
@@ -1447,35 +1447,8 @@
      "temp": []
     },
     {
-     "timeFrom": 1798228800,
-     "timeTo": 1798264800,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": null,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": 2.17,
-     "altim": null,
-     "vertVis": null,
-     "wxString": "-DZ BR",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "OVC",
-       "base": 800,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1798228800,
-     "timeTo": 1798243200,
+     "timeFrom": 1798261200,
+     "timeTo": 1798275600,
      "timeBec": null,
      "fcstChange": "TEMPO",
      "probability": 30,
@@ -1485,15 +1458,15 @@
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": 1.55,
+     "visib": "",
      "altim": null,
      "vertVis": null,
-     "wxString": "DZ",
+     "wxString": null,
      "notDecoded": null,
      "clouds": [
       {
        "cover": "BKN",
-       "base": 400,
+       "base": 1000,
        "type": null
       }
      ],
@@ -1501,31 +1474,126 @@
      "temp": []
     },
     {
-     "timeFrom": 1798268400,
-     "timeTo": 1798308000,
-     "timeBec": 1798279200,
-     "fcstChange": "BECMG",
+     "timeFrom": 1798315200,
+     "timeTo": 1798329600,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
      "probability": null,
-     "wdir": 220,
-     "wspd": 9,
+     "wdir": 230,
+     "wspd": 15,
+     "wgst": 25,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "SHRA",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 2000,
+       "type": "TCU"
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "ETHF",
+   "dbPopTime": "2026-12-18T08:36:30.791Z",
+   "bulletinTime": "2026-12-18T08:00:00.000Z",
+   "issueTime": "2026-12-18T08:20:00.000Z",
+   "validTimeFrom": 1797584400,
+   "validTimeTo": 1797616800,
+   "rawTAF": "TAF ETHF 180820Z 1809/1818 VRB03KT 9999 NSW FEW030 BKN100",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.114,
+   "lon": 9.286,
+   "elev": 171,
+   "prior": 5,
+   "name": "Fritzlar Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797584400,
+     "timeTo": 1797616800,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": "VRB",
+     "wspd": 3,
      "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
-     "visib": 4.97,
+     "visib": "6+",
      "altim": null,
      "vertVis": null,
-     "wxString": null,
+     "wxString": "NSW",
      "notDecoded": null,
      "clouds": [
       {
-       "cover": "SCT",
-       "base": 700,
+       "cover": "FEW",
+       "base": 3000,
        "type": null
       },
       {
        "cover": "BKN",
-       "base": 1500,
+       "base": 10000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "ETNN",
+   "dbPopTime": "2026-12-18T08:36:31.200Z",
+   "bulletinTime": "2026-12-18T08:00:00.000Z",
+   "issueTime": "2026-12-18T08:08:00.000Z",
+   "validTimeFrom": 1797584400,
+   "validTimeTo": 1797616800,
+   "rawTAF": "TAF ETNN 180808Z 1809/1818 15008KT 9999 NSW SCT040 BKN100",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.829,
+   "lon": 6.66,
+   "elev": 108,
+   "prior": 5,
+   "name": "Noervenich ",
+   "fcsts": [
+    {
+     "timeFrom": 1797584400,
+     "timeTo": 1797616800,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 150,
+     "wspd": 8,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 4000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 10000,
        "type": null
       }
      ],
@@ -1677,106 +1745,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETHF",
-   "dbPopTime": "2026-12-18T08:36:30.791Z",
-   "bulletinTime": "2026-12-18T08:00:00.000Z",
-   "issueTime": "2026-12-18T08:20:00.000Z",
-   "validTimeFrom": 1797584400,
-   "validTimeTo": 1797616800,
-   "rawTAF": "TAF ETHF 180820Z 1809/1818 VRB03KT 9999 NSW FEW030 BKN100",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.114,
-   "lon": 9.286,
-   "elev": 171,
-   "prior": 5,
-   "name": "Fritzlar Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797584400,
-     "timeTo": 1797616800,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": "VRB",
-     "wspd": 3,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 3000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 10000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETNN",
-   "dbPopTime": "2026-12-18T08:36:31.200Z",
-   "bulletinTime": "2026-12-18T08:00:00.000Z",
-   "issueTime": "2026-12-18T08:08:00.000Z",
-   "validTimeFrom": 1797584400,
-   "validTimeTo": 1797616800,
-   "rawTAF": "TAF ETNN 180808Z 1809/1818 15008KT 9999 NSW SCT040 BKN100",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.829,
-   "lon": 6.66,
-   "elev": 108,
-   "prior": 5,
-   "name": "Noervenich ",
-   "fcsts": [
-    {
-     "timeFrom": 1797584400,
-     "timeTo": 1797616800,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 150,
-     "wspd": 8,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 4000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 10000,
        "type": null
       }
      ],
