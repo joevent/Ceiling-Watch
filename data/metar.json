@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T04:01:00.772614+00:00",
+ "generated": "2026-12-27T04:15:26.082413+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -61,7 +61,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-27T03:55:29.110Z",
+   "receiptTime": "2026-12-27T04:06:10.888Z",
    "obsTime": 1798343400,
    "reportTime": "2026-12-27T04:00:00.000Z",
    "temp": 3,
@@ -1286,12 +1286,12 @@
   },
   {
    "icaoId": "EDLP",
-   "dbPopTime": "2026-12-26T23:25:25.195Z",
+   "dbPopTime": "2026-12-27T04:01:25.861Z",
    "bulletinTime": "2026-12-26T23:00:00.000Z",
-   "issueTime": "2026-12-26T23:00:00.000Z",
-   "validTimeFrom": 1798329600,
+   "issueTime": "2026-12-27T03:57:00.000Z",
+   "validTimeFrom": 1798340400,
    "validTimeTo": 1798416000,
-   "rawTAF": "TAF EDLP 262300Z 2700/2724 25010KT 9999 BKN025 PROB30 TEMPO 2700/2703 26015G25KT PROB30 TEMPO 2707/2710 SHRA BKN012TCU BECMG 2720/2723 23015G25KT",
+   "rawTAF": "TAF AMD EDLP 270357Z 2703/2724 25010KT 9999 BKN025 TEMPO 2703/2707 BKN013 PROB30 TEMPO 2707/2710 SHRA BKN012TCU BECMG 2720/2723 23015G25KT",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.614,
@@ -1301,7 +1301,7 @@
    "name": "Paderborn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1798329600,
+     "timeFrom": 1798340400,
      "timeTo": 1798401600,
      "timeBec": null,
      "fcstChange": null,
@@ -1328,14 +1328,14 @@
      "temp": []
     },
     {
-     "timeFrom": 1798329600,
-     "timeTo": 1798340400,
+     "timeFrom": 1798340400,
+     "timeTo": 1798354800,
      "timeBec": null,
      "fcstChange": "TEMPO",
-     "probability": 30,
-     "wdir": 260,
-     "wspd": 15,
-     "wgst": 25,
+     "probability": null,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
      "wshearHgt": null,
      "wshearDir": null,
      "wshearSpd": null,
@@ -1344,7 +1344,13 @@
      "vertVis": null,
      "wxString": null,
      "notDecoded": null,
-     "clouds": [],
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1300,
+       "type": null
+      }
+     ],
      "icgTurb": [],
      "temp": []
     },
