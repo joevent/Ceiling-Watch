@@ -1,80 +1,83 @@
 {
- "generated": "2026-12-28T13:45:25.838082+00:00",
+ "generated": "2026-12-28T14:00:50.657800+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
-   "receiptTime": "2026-12-28T13:25:26.047Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
+   "receiptTime": "2026-12-28T13:55:30.592Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
    "temp": 8,
    "dewp": 6,
-   "wdir": 270,
-   "wspd": 14,
-   "wgst": 27,
-   "visib": 4.97,
+   "wdir": 260,
+   "wspd": 8,
+   "visib": "6+",
    "altim": 1015,
    "qcField": 0,
-   "wxString": "-RA",
+   "wxString": "VCSH",
    "metarType": "METAR",
-   "rawOb": "METAR EDLW 281320Z 27014G27KT 250V310 8000 -RA OVC018 08/06 Q1015",
+   "rawOb": "METAR EDLW 281350Z 26008KT 220V290 9999 VCSH FEW016 SCT019TCU BKN046 08/06 Q1015",
    "lat": 51.518,
    "lon": 7.612,
    "elev": 122,
    "name": "Dortmund Arpt, NT, DE",
-   "cover": "OVC",
+   "cover": "BKN",
    "clouds": [
     {
-     "cover": "OVC",
-     "base": 1800
+     "cover": "FEW",
+     "base": 1600
+    },
+    {
+     "cover": "SCT",
+     "base": 1900
+    },
+    {
+     "cover": "BKN",
+     "base": 4600
     }
    ],
-   "fltCat": "MVFR"
+   "fltCat": "VFR"
   },
   {
    "icaoId": "EDLP",
-   "receiptTime": "2026-12-28T13:25:26.018Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
+   "receiptTime": "2026-12-28T13:55:30.566Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
    "temp": 8,
    "dewp": 6,
-   "wdir": 290,
+   "wdir": 280,
    "wspd": 9,
    "visib": "6+",
    "altim": 1013,
    "qcField": 0,
    "metarType": "METAR",
-   "rawOb": "METAR EDLP 281320Z 29009KT 250V330 9999 FEW015 SCT017 08/06 Q1013",
+   "rawOb": "METAR EDLP 281350Z 28009KT 230V310 9999 FEW020 08/06 Q1013",
    "lat": 51.614,
    "lon": 8.616,
    "elev": 211,
    "name": "Paderborn Arpt, NT, DE",
-   "cover": "SCT",
+   "cover": "FEW",
    "clouds": [
     {
      "cover": "FEW",
-     "base": 1500
-    },
-    {
-     "cover": "SCT",
-     "base": 1700
+     "base": 2000
     }
    ],
    "fltCat": "VFR"
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2026-12-28T13:25:25.954Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
+   "receiptTime": "2026-12-28T13:55:30.494Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
    "temp": 6,
-   "dewp": 6,
+   "dewp": 5,
    "wdir": 290,
-   "wspd": 18,
+   "wspd": 19,
    "visib": "6+",
    "altim": 1014,
    "qcField": 0,
    "metarType": "METAR",
-   "rawOb": "METAR EDGS 281320Z 29018KT 9999 SCT004 BKN006 OVC014 06/06 Q1014",
+   "rawOb": "METAR EDGS 281350Z 29019KT 9999 SCT004 BKN006 OVC014 06/05 Q1014",
    "lat": 50.708,
    "lon": 8.083,
    "elev": 595,
@@ -98,59 +101,98 @@
   },
   {
    "icaoId": "EDDK",
-   "receiptTime": "2026-12-28T13:26:04.410Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
+   "receiptTime": "2026-12-28T13:56:07.406Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
    "temp": 10,
    "dewp": 7,
-   "wdir": 270,
-   "wspd": 11,
+   "wdir": 280,
+   "wspd": 12,
    "visib": "6+",
-   "altim": 1016,
+   "altim": 1017,
    "qcField": 2,
+   "wxString": "-SHRA",
    "metarType": "METAR",
-   "rawOb": "METAR EDDK 281320Z AUTO 27011KT 9999 FEW023 10/07 Q1016 RESHRA TEMPO 29015G25KT SHRA BKN015TCU",
+   "rawOb": "METAR EDDK 281350Z AUTO 28012KT 9999 -SHRA SCT022 BKN030 BKN046 FEW///TCU 10/07 Q1017 TEMPO 29015G25KT SHRA BKN015TCU",
    "lat": 50.865,
    "lon": 7.157,
    "elev": 92,
    "name": "Koln-Bonn Arpt, NT, DE",
-   "cover": "FEW",
+   "cover": "BKN",
+   "clouds": [
+    {
+     "cover": "SCT",
+     "base": 2200
+    },
+    {
+     "cover": "BKN",
+     "base": 3000
+    },
+    {
+     "cover": "BKN",
+     "base": 4600
+    }
+   ],
+   "fltCat": "MVFR"
+  },
+  {
+   "icaoId": "EDDL",
+   "receiptTime": "2026-12-28T13:53:18.828Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
+   "temp": 11,
+   "dewp": 6,
+   "wdir": 290,
+   "wspd": 12,
+   "visib": "6+",
+   "altim": 1016,
+   "qcField": 18,
+   "metarType": "METAR",
+   "rawOb": "METAR EDDL 281350Z AUTO 29012KT 9999 FEW030 SCT048 11/06 Q1016 NOSIG",
+   "lat": 51.296,
+   "lon": 6.769,
+   "elev": 37,
+   "name": "Düsseldorf Intl, NT, DE",
+   "cover": "SCT",
    "clouds": [
     {
      "cover": "FEW",
-     "base": 2300
+     "base": 3000
+    },
+    {
+     "cover": "SCT",
+     "base": 4800
     }
    ],
    "fltCat": "VFR"
   },
   {
-   "icaoId": "EDDL",
-   "receiptTime": "2026-12-28T13:26:04.425Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
-   "temp": 11,
+   "icaoId": "EDDG",
+   "receiptTime": "2026-12-28T13:53:19.525Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
+   "temp": 9,
    "dewp": 6,
-   "wdir": 290,
-   "wspd": 11,
+   "wdir": 300,
+   "wspd": 10,
    "visib": "6+",
-   "altim": 1016,
+   "altim": 1014,
    "qcField": 18,
-   "wxString": "VCSH",
    "metarType": "METAR",
-   "rawOb": "METAR EDDL 281320Z AUTO 29011KT 9999 VCSH SCT026 BKN031 BKN046 FEW///TCU 11/06 Q1016 NOSIG",
-   "lat": 51.296,
-   "lon": 6.769,
-   "elev": 37,
-   "name": "Düsseldorf Intl, NT, DE",
+   "rawOb": "METAR EDDG 281350Z AUTO 30010KT 270V340 9999 SCT025 BKN033 BKN046 09/06 Q1014 RESHRA NOSIG",
+   "lat": 52.135,
+   "lon": 7.697,
+   "elev": 46,
+   "name": "Münster/Osnabrück Arpt, NT, DE",
    "cover": "BKN",
    "clouds": [
     {
      "cover": "SCT",
-     "base": 2600
+     "base": 2500
     },
     {
      "cover": "BKN",
-     "base": 3100
+     "base": 3300
     },
     {
      "cover": "BKN",
@@ -160,56 +202,20 @@
    "fltCat": "VFR"
   },
   {
-   "icaoId": "EDDG",
-   "receiptTime": "2026-12-28T13:24:05.362Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
-   "temp": 10,
-   "dewp": 6,
-   "wdir": 270,
-   "wspd": 11,
-   "visib": "6+",
-   "altim": 1013,
-   "qcField": 2,
-   "wxString": "-RA",
-   "metarType": "METAR",
-   "rawOb": "METAR EDDG 281320Z AUTO 27011KT 9999 -RA FEW024 SCT029 BKN042 10/06 Q1013 TEMPO 29015G25KT SHRA SCT030TCU",
-   "lat": 52.135,
-   "lon": 7.697,
-   "elev": 46,
-   "name": "Münster/Osnabrück Arpt, NT, DE",
-   "cover": "BKN",
-   "clouds": [
-    {
-     "cover": "FEW",
-     "base": 2400
-    },
-    {
-     "cover": "SCT",
-     "base": 2900
-    },
-    {
-     "cover": "BKN",
-     "base": 4200
-    }
-   ],
-   "fltCat": "VFR"
-  },
-  {
    "icaoId": "EDFH",
-   "receiptTime": "2026-12-28T13:25:24.558Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
+   "receiptTime": "2026-12-28T13:55:33.805Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
    "temp": 7,
    "dewp": 6,
-   "wdir": 280,
-   "wspd": 12,
-   "visib": 2.92,
+   "wdir": 290,
+   "wspd": 11,
+   "visib": "6+",
    "altim": 1018,
    "qcField": 0,
-   "wxString": "RA BR",
+   "wxString": "-RA",
    "metarType": "METAR",
-   "rawOb": "METAR EDFH 281320Z 28012KT 4700 RA BR SCT004 BKN008 07/06 Q1018",
+   "rawOb": "METAR EDFH 281350Z 29011KT 9999 -RA SCT003 BKN029 07/06 Q1018 RERA",
    "lat": 49.946,
    "lon": 7.265,
    "elev": 494,
@@ -218,42 +224,39 @@
    "clouds": [
     {
      "cover": "SCT",
-     "base": 400
+     "base": 300
     },
     {
      "cover": "BKN",
-     "base": 800
+     "base": 2900
     }
    ],
-   "fltCat": "IFR"
+   "fltCat": "MVFR"
   },
   {
    "icaoId": "EDDF",
-   "receiptTime": "2026-12-28T13:36:06.858Z",
-   "obsTime": 1798464000,
-   "reportTime": "2026-12-28T13:20:00.000Z",
+   "receiptTime": "2026-12-28T13:56:07.377Z",
+   "obsTime": 1798465800,
+   "reportTime": "2026-12-28T14:00:00.000Z",
    "temp": 11,
-   "dewp": 5,
+   "dewp": 6,
    "wdir": 260,
-   "wspd": 16,
+   "wspd": 14,
    "visib": "6+",
    "altim": 1017,
    "qcField": 2,
+   "wxString": "VCSH",
    "metarType": "METAR",
-   "rawOb": "METAR EDDF 281320Z AUTO 26016KT 9999 FEW036 SCT042 11/05 Q1017 TEMPO 4500 -SHRA",
+   "rawOb": "METAR EDDF 281350Z AUTO 26014KT 9999 VCSH FEW033 FEW///TCU 11/06 Q1017 TEMPO 4500 -SHRA",
    "lat": 50.045,
    "lon": 8.598,
    "elev": 113,
    "name": "Frankfurt/Main Arpt, HE, DE",
-   "cover": "SCT",
+   "cover": "FEW",
    "clouds": [
     {
      "cover": "FEW",
-     "base": 3600
-    },
-    {
-     "cover": "SCT",
-     "base": 4200
+     "base": 3300
     }
    ],
    "fltCat": "VFR"
