@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T20:30:38.568514+00:00",
+ "generated": "2026-12-30T20:45:27.705245+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -1223,12 +1223,12 @@
   },
   {
    "icaoId": "EDLP",
-   "dbPopTime": "2026-12-30T17:25:35.522Z",
+   "dbPopTime": "2026-12-30T20:31:21.279Z",
    "bulletinTime": "2026-12-30T17:00:00.000Z",
-   "issueTime": "2026-12-30T17:00:00.000Z",
-   "validTimeFrom": 1798653600,
+   "issueTime": "2026-12-30T20:27:00.000Z",
+   "validTimeFrom": 1798660800,
    "validTimeTo": 1798740000,
-   "rawTAF": "TAF EDLP 301700Z 3018/3118 21012KT 9999 OVC025 PROB30 TEMPO 3018/3103 RA TEMPO 3108/3111 26015G25KT SHRA BKN020CB PROB40 TEMPO 3111/3118 26015G25KT TEMPO 3114/3118 4000 SHRAGS BKN020CB",
+   "rawTAF": "TAF AMD EDLP 302027Z 3020/3118 21012KT 9999 OVC025 TEMPO 3020/3103 21005KT 4000 RA BR BKN012 PROB30 TEMPO 3020/3102 BKN008 TEMPO 3108/3111 26015G25KT SHRA BKN020CB PROB40 TEMPO 3111/3118 26015G25KT TEMPO 3114/3118 4000 SHRAGS BKN020CB",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.614,
@@ -1238,7 +1238,7 @@
    "name": "Paderborn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1798653600,
+     "timeFrom": 1798660800,
      "timeTo": 1798740000,
      "timeBec": null,
      "fcstChange": null,
@@ -1265,8 +1265,35 @@
      "temp": []
     },
     {
-     "timeFrom": 1798653600,
+     "timeFrom": 1798660800,
      "timeTo": 1798686000,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": 210,
+     "wspd": 5,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": 2.49,
+     "altim": null,
+     "vertVis": null,
+     "wxString": "RA BR",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1200,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1798660800,
+     "timeTo": 1798682400,
      "timeBec": null,
      "fcstChange": "TEMPO",
      "probability": 30,
@@ -1279,9 +1306,15 @@
      "visib": "",
      "altim": null,
      "vertVis": null,
-     "wxString": "RA",
+     "wxString": null,
      "notDecoded": null,
-     "clouds": [],
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 800,
+       "type": null
+      }
+     ],
      "icgTurb": [],
      "temp": []
     },
@@ -1537,6 +1570,56 @@
    ]
   },
   {
+   "icaoId": "ETHF",
+   "dbPopTime": "2026-12-18T08:36:30.791Z",
+   "bulletinTime": "2026-12-18T08:00:00.000Z",
+   "issueTime": "2026-12-18T08:20:00.000Z",
+   "validTimeFrom": 1797584400,
+   "validTimeTo": 1797616800,
+   "rawTAF": "TAF ETHF 180820Z 1809/1818 VRB03KT 9999 NSW FEW030 BKN100",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 51.114,
+   "lon": 9.286,
+   "elev": 171,
+   "prior": 5,
+   "name": "Fritzlar Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1797584400,
+     "timeTo": 1797616800,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": "VRB",
+     "wspd": 3,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "NSW",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "FEW",
+       "base": 3000,
+       "type": null
+      },
+      {
+       "cover": "BKN",
+       "base": 10000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
    "icaoId": "ETNN",
    "dbPopTime": "2026-12-18T08:36:31.200Z",
    "bulletinTime": "2026-12-18T08:00:00.000Z",
@@ -1729,56 +1812,6 @@
       {
        "cover": "BKN",
        "base": 2000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
-  {
-   "icaoId": "ETHF",
-   "dbPopTime": "2026-12-18T08:36:30.791Z",
-   "bulletinTime": "2026-12-18T08:00:00.000Z",
-   "issueTime": "2026-12-18T08:20:00.000Z",
-   "validTimeFrom": 1797584400,
-   "validTimeTo": 1797616800,
-   "rawTAF": "TAF ETHF 180820Z 1809/1818 VRB03KT 9999 NSW FEW030 BKN100",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 51.114,
-   "lon": 9.286,
-   "elev": 171,
-   "prior": 5,
-   "name": "Fritzlar Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1797584400,
-     "timeTo": 1797616800,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": "VRB",
-     "wspd": 3,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "NSW",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "FEW",
-       "base": 3000,
-       "type": null
-      },
-      {
-       "cover": "BKN",
-       "base": 10000,
        "type": null
       }
      ],
