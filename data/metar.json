@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T14:00:34.799486+00:00",
+ "generated": "2027-01-01T14:15:22.577507+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -57,7 +57,7 @@
   },
   {
    "icaoId": "EDGS",
-   "receiptTime": "2027-01-01T13:55:22.635Z",
+   "receiptTime": "2027-01-01T14:06:08.943Z",
    "obsTime": 1798811400,
    "reportTime": "2027-01-01T14:00:00.000Z",
    "temp": 0,
@@ -749,12 +749,12 @@
   },
   {
    "icaoId": "EDDK",
-   "dbPopTime": "2027-01-01T11:25:24.491Z",
+   "dbPopTime": "2027-01-01T14:04:31.424Z",
    "bulletinTime": "2027-01-01T11:00:00.000Z",
-   "issueTime": "2027-01-01T11:00:00.000Z",
-   "validTimeFrom": 1798804800,
+   "issueTime": "2027-01-01T14:02:00.000Z",
+   "validTimeFrom": 1798812000,
    "validTimeTo": 1798912800,
-   "rawTAF": "TAF EDDK 011100Z 0112/0218 14013KT 9999 BKN020 TEMPO 0112/0116 13015G25KT RA BECMG 0116/0118 14004KT RA BKN012 BECMG 0118/0121 28010KT NSW BKN007 TEMPO 0121/0205 29015G25KT 3000 RASN BKN004 PROB30 TEMPO 0121/0202 29020G35KT BECMG 0204/0207 SCT010 BKN020 PROB30 TEMPO 0209/0218 SHRASN BKN010TCU",
+   "rawTAF": "TAF AMD EDDK 011402Z 0114/0218 14013KT 9999 BKN020 TEMPO 0114/0116 13015G25KT RA BKN012 BECMG 0116/0118 14004KT RA BKN012 BECMG 0118/0121 28010KT NSW BKN007 TEMPO 0121/0205 29015G25KT 3000 RASN BKN004 PROB30 TEMPO 0121/0202 29020G35KT BECMG 0204/0207 SCT010 BKN020 PROB30 TEMPO 0209/0218 SHRASN BKN010TCU",
    "mostRecent": 1,
    "remarks": "",
    "lat": 50.865,
@@ -764,7 +764,7 @@
    "name": "Koln-Bonn Arpt",
    "fcsts": [
     {
-     "timeFrom": 1798804800,
+     "timeFrom": 1798812000,
      "timeTo": 1798819200,
      "timeBec": null,
      "fcstChange": null,
@@ -791,7 +791,7 @@
      "temp": []
     },
     {
-     "timeFrom": 1798804800,
+     "timeFrom": 1798812000,
      "timeTo": 1798819200,
      "timeBec": null,
      "fcstChange": "TEMPO",
@@ -807,7 +807,13 @@
      "vertVis": null,
      "wxString": "RA",
      "notDecoded": null,
-     "clouds": [],
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 1200,
+       "type": null
+      }
+     ],
      "icgTurb": [],
      "temp": []
     },
@@ -976,12 +982,12 @@
   },
   {
    "icaoId": "EDDL",
-   "dbPopTime": "2027-01-01T11:25:24.586Z",
+   "dbPopTime": "2027-01-01T14:04:31.498Z",
    "bulletinTime": "2027-01-01T11:00:00.000Z",
-   "issueTime": "2027-01-01T11:00:00.000Z",
-   "validTimeFrom": 1798804800,
+   "issueTime": "2027-01-01T14:00:00.000Z",
+   "validTimeFrom": 1798812000,
    "validTimeTo": 1798912800,
-   "rawTAF": "TAF EDDL 011100Z 0112/0218 14015G25KT 9999 BKN020 TEMPO 0112/0121 RA BECMG 0118/0120 17004KT SCT007 BKN010 BECMG 0120/0122 29012KT BKN007 PROB40 TEMPO 0120/0206 29015G25KT 3000 RASN BKN004 BECMG 0206/0209 BKN015 PROB30 TEMPO 0209/0218 SHRASN BKN010TCU",
+   "rawTAF": "TAF AMD EDDL 011400Z 0114/0218 14015G25KT 9999 BKN020 TEMPO 0114/0120 RA BKN009 BECMG 0118/0120 17004KT SCT007 BKN010 BECMG 0120/0122 29012KT BKN007 PROB40 TEMPO 0120/0206 29015G25KT 3000 RASN BKN004 BECMG 0206/0209 BKN015 PROB30 TEMPO 0209/0218 SHRASN BKN010TCU",
    "mostRecent": 1,
    "remarks": "",
    "lat": 51.296,
@@ -991,7 +997,7 @@
    "name": "Düsseldorf Intl",
    "fcsts": [
     {
-     "timeFrom": 1798804800,
+     "timeFrom": 1798812000,
      "timeTo": 1798826400,
      "timeBec": null,
      "fcstChange": null,
@@ -1018,8 +1024,8 @@
      "temp": []
     },
     {
-     "timeFrom": 1798804800,
-     "timeTo": 1798837200,
+     "timeFrom": 1798812000,
+     "timeTo": 1798833600,
      "timeBec": null,
      "fcstChange": "TEMPO",
      "probability": null,
@@ -1034,7 +1040,13 @@
      "vertVis": null,
      "wxString": "RA",
      "notDecoded": null,
-     "clouds": [],
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 900,
+       "type": null
+      }
+     ],
      "icgTurb": [],
      "temp": []
     },
