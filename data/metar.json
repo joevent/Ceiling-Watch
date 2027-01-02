@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T18:30:34.215537+00:00",
+ "generated": "2027-01-02T18:45:19.158125+00:00",
  "metar": [
   {
    "icaoId": "EDLW",
@@ -311,105 +311,6 @@
   }
  ],
  "taf": [
-  {
-   "icaoId": "EDDF",
-   "dbPopTime": "2027-01-02T17:25:29.260Z",
-   "bulletinTime": "2027-01-02T17:00:00.000Z",
-   "issueTime": "2027-01-02T17:00:00.000Z",
-   "validTimeFrom": 1798912800,
-   "validTimeTo": 1799020800,
-   "rawTAF": "TAF EDDF 021700Z 0218/0324 26007KT 9999 BKN030 TEMPO 0221/0303 SHSNRA BKN020TCU BECMG 0314/0316 20005KT SCT030",
-   "mostRecent": 1,
-   "remarks": "",
-   "lat": 50.045,
-   "lon": 8.598,
-   "elev": 113,
-   "prior": 1,
-   "name": "Frankfurt/Main Arpt",
-   "fcsts": [
-    {
-     "timeFrom": 1798912800,
-     "timeTo": 1798984800,
-     "timeBec": null,
-     "fcstChange": null,
-     "probability": null,
-     "wdir": 260,
-     "wspd": 7,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 3000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1798923600,
-     "timeTo": 1798945200,
-     "timeBec": null,
-     "fcstChange": "TEMPO",
-     "probability": null,
-     "wdir": null,
-     "wspd": null,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "",
-     "altim": null,
-     "vertVis": null,
-     "wxString": "SHSN SHRA",
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "BKN",
-       "base": 2000,
-       "type": "TCU"
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    },
-    {
-     "timeFrom": 1798984800,
-     "timeTo": 1799020800,
-     "timeBec": 1798992000,
-     "fcstChange": "BECMG",
-     "probability": null,
-     "wdir": 200,
-     "wspd": 5,
-     "wgst": null,
-     "wshearHgt": null,
-     "wshearDir": null,
-     "wshearSpd": null,
-     "visib": "6+",
-     "altim": null,
-     "vertVis": null,
-     "wxString": null,
-     "notDecoded": null,
-     "clouds": [
-      {
-       "cover": "SCT",
-       "base": 3000,
-       "type": null
-      }
-     ],
-     "icgTurb": [],
-     "temp": []
-    }
-   ]
-  },
   {
    "icaoId": "EDDG",
    "dbPopTime": "2027-01-02T17:25:29.499Z",
@@ -1747,6 +1648,105 @@
       {
        "cover": "BKN",
        "base": 2000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    }
+   ]
+  },
+  {
+   "icaoId": "EDDF",
+   "dbPopTime": "2027-01-02T17:25:29.260Z",
+   "bulletinTime": "2027-01-02T17:00:00.000Z",
+   "issueTime": "2027-01-02T17:00:00.000Z",
+   "validTimeFrom": 1798912800,
+   "validTimeTo": 1799020800,
+   "rawTAF": "TAF EDDF 021700Z 0218/0324 26007KT 9999 BKN030 TEMPO 0221/0303 SHSNRA BKN020TCU BECMG 0314/0316 20005KT SCT030",
+   "mostRecent": 1,
+   "remarks": "",
+   "lat": 50.045,
+   "lon": 8.598,
+   "elev": 113,
+   "prior": 1,
+   "name": "Frankfurt/Main Arpt",
+   "fcsts": [
+    {
+     "timeFrom": 1798912800,
+     "timeTo": 1798984800,
+     "timeBec": null,
+     "fcstChange": null,
+     "probability": null,
+     "wdir": 260,
+     "wspd": 7,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 3000,
+       "type": null
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1798923600,
+     "timeTo": 1798945200,
+     "timeBec": null,
+     "fcstChange": "TEMPO",
+     "probability": null,
+     "wdir": null,
+     "wspd": null,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "",
+     "altim": null,
+     "vertVis": null,
+     "wxString": "SHSN SHRA",
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "BKN",
+       "base": 2000,
+       "type": "TCU"
+      }
+     ],
+     "icgTurb": [],
+     "temp": []
+    },
+    {
+     "timeFrom": 1798984800,
+     "timeTo": 1799020800,
+     "timeBec": 1798992000,
+     "fcstChange": "BECMG",
+     "probability": null,
+     "wdir": 200,
+     "wspd": 5,
+     "wgst": null,
+     "wshearHgt": null,
+     "wshearDir": null,
+     "wshearSpd": null,
+     "visib": "6+",
+     "altim": null,
+     "vertVis": null,
+     "wxString": null,
+     "notDecoded": null,
+     "clouds": [
+      {
+       "cover": "SCT",
+       "base": 3000,
        "type": null
       }
      ],
